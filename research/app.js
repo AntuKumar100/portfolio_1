@@ -27,6 +27,7 @@ function icon(k){return '<span data-icon="'+k+'"><svg viewBox="0 0 24 24" aria-h
 all('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon).replace(/^<span[^>]*>|<\/span>$/g,'')});
 const theme=$('#theme');function setTheme(dark){
  document.documentElement.dataset.theme=dark?'dark':'light';theme.innerHTML=icon(dark?'sun':'moon');
+ $('meta[name="theme-color"]').content=dark?'#102138':'#fbf6e9';
  theme.setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' theme');
  try{localStorage.setItem('dhar-ink',dark?'dark':'light')}catch{}
 }
@@ -39,6 +40,19 @@ addEventListener('scroll',navState,{passive:true});navState();
 const tag=s=>'<span class="tag '+(s==='Under review'?'review':s.toLowerCase())+'">'+s+'</span>';
 const pal=['#e3dcba','#85b0b8','#316b92','#1a385c','#0a1936'];
 function paint(v){let k=Math.min(3.999,Math.max(0,v/25)),i=Math.floor(k);return 'color-mix(in srgb,'+pal[i]+' '+(100*(1-k+i))+'%,'+pal[i+1]+')'}
+// Place a thin, non-interactive line above the selected district on both maps.
+// The district beneath it keeps its measured color, title and click target.
+function markDistrict(district){
+ const svg=district.ownerSVGElement;
+ let edge=svg.querySelector('.districtEdge');
+ if(!edge){
+  edge=document.createElementNS('http://www.w3.org/2000/svg','path');
+  edge.setAttribute('class','districtEdge');
+  edge.setAttribute('aria-hidden','true');
+ }
+ edge.setAttribute('d',district.getAttribute('d'));
+ svg.append(district,edge);
+}
 const stories=[
  ['air','Air quality','Where does the monsoon clear the air?','Compare fitted PM₂.₅ levels across 64 districts in winter and the rainy season.'],
  ['postnatal-care','After childbirth','Who gets care after giving birth?','Follow a national survey from a mother’s place of delivery to her first postnatal check.'],
@@ -107,8 +121,8 @@ function studyFigure(el,p){
   choices(['Water arsenic','Maternal blood lead'],k=>{
    const rows=values[k],col=k?['#9bb8c4','#a0bdca','#c33d1a']:['#c33d1a','#789ead','#bfd0d3'];
    out.innerHTML='<div class="pair"><svg viewBox="-8 -8 '+(bd.w+16)+' 659" aria-label="Environmental profiles across 64 districts">'+bd.data.map(([name,d])=>'<path data-place="'+name+'" d="'+d+'" fill="'+col[window.CLUSTERS[name]-1]+'"><title>'+name+'</title></path>').join('')+'</svg><div class="mapKey"><select aria-label="Select a district">'+bd.data.map(d=>'<option>'+d[0]+'</option>').join('')+'</select><div class="groupRead"></div>'+zones.map((z,i)=>'<div class="keyItem"><i style="background:'+col[i]+'"></i><span>'+z+'</span><b>'+rows[i].toFixed(1)+'%</b></div>').join('')+'</div></div>'+note((k?'Share of pregnant women with blood lead ≥3.5 µg/dL.':'Share of tested water sources with arsenic above 10 µg/L.')+' Values describe each group of districts. Select a district to find its group.')
-   const select=$('select',out),paths=all('path',out);
-   function pick(name){view.place=selected=select.value=name;const zone=window.CLUSTERS[name]-1;for(let path of paths){const on=path.dataset.place===name;path.classList.toggle('picked',on);if(on)$('svg',out).append(path)}$('.groupRead',out).textContent=zones[zone]+' · '+rows[zone].toFixed(1)+'%';all('.keyItem',out).forEach((row,i)=>row.classList.toggle('picked',i===zone))}
+   const select=$('select',out),paths=all('path[data-place]',out);
+   function pick(name){view.place=selected=select.value=name;const zone=window.CLUSTERS[name]-1;for(let path of paths){const on=path.dataset.place===name;path.classList.toggle('picked',on);if(on)markDistrict(path)}$('.groupRead',out).textContent=zones[zone]+' · '+rows[zone].toFixed(1)+'%';all('.keyItem',out).forEach((row,i)=>row.classList.toggle('picked',i===zone))}
    select.onchange=()=>pick(select.value);paths.forEach(path=>path.onclick=()=>pick(path.dataset.place));pick(selected)
   })
  }else if(kind==='arsenic'){
@@ -171,7 +185,7 @@ function mountVisual(p){let v=p.visual,host=$('#figure');host.innerHTML='<h4>'+e
  if(['metals','anc','cluster'].includes(v.kind)){studyFigure(out,p)}else if(v.kind==='map'){
  out.innerHTML='<div class="geoLayout"><div><svg viewBox="-8 -8 '+(bd.w+16)+' 660" aria-label="Bangladesh district map">'+bd.data.map((d,i)=>'<path data-idx="'+i+'" d="'+d[1]+'" fill-rule="evenodd"><title></title></path>').join('')+'</svg><div class="legend">0 <i></i> 100 µg/m³</div></div><div><div class="selectRow"><label for="district">District</label><select id="district">'+bd.data.map((d,i)=>'<option value="'+i+'" '+(d[0]==='Dhaka'?'selected':'')+'>'+esc(d[0])+'</option>').join('')+'</select></div><div class="readout"></div><p class="note">Fitted mean · 2023–2025<br>Boundaries · BBS / OCHA, 2020</p></div></div>';
  const select=$('#district'),shapes=all('path',out);let season=3;
- function map(){const i=Number(select.value),r=bd.data[i][season];shapes.forEach((m,k)=>{const d=bd.data[k];m.style.fill=paint(d[season][0]);m.classList.toggle('picked',i===k);$('title',m).textContent=d[0]+' · '+d[season][0]+' µg/m³'});$('svg',out).append(shapes[i]);$('.readout',out).innerHTML='<strong>'+r[0].toFixed(1)+'</strong> µg/m³<small>95% credible interval<br>'+r[1].toFixed(1)+' – '+r[2].toFixed(1)+' µg/m³</small>'}
+ function map(){const i=Number(select.value),r=bd.data[i][season];shapes.forEach((m,k)=>{const d=bd.data[k];m.style.fill=paint(d[season][0]);m.classList.toggle('picked',i===k);$('title',m).textContent=d[0]+' · '+d[season][0]+' µg/m³'});markDistrict(shapes[i]);$('.readout',out).innerHTML='<strong>'+r[0].toFixed(1)+'</strong> µg/m³<small>95% credible interval<br>'+r[1].toFixed(1)+' – '+r[2].toFixed(1)+' µg/m³</small>'}
  shapes.forEach((m,i)=>m.onclick=()=>{select.value=i;map()});select.onchange=map;switcher(['Winter','Monsoon','All seasons'],k=>{season=k+3;map()});
  }else if(v.kind==='arsenic'){
  const rows=[['Random household',.666,.848],['Survey cluster',.672,.830],['Field measurer',.613,.659],['District / domain',.635,.584],['Division',.583,.578]];
