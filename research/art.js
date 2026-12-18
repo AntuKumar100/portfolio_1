@@ -9,10 +9,15 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const desk = layer('.desk', 'deskLife', 760);
   const delta = layer('.outside', 'river', 425);
+  const roomShade = scene.querySelector('.roomShade');
+  const room = scene.querySelector('.room');
+  const aperture = scene.querySelector('.aperture');
+  const vista = scene.querySelector('.vista');
   const ink = '#112c4a', deep = '#0d223f', paper = '#ffdfa0', red = '#d9471b';
   const {sin,cos,PI} = Math, turn = PI * 2;
   let seed = 5125, paused = reduced.matches, outside = false, visible = true;
   let time = 0, frame = 0, last = null, rings = [], lastRipple = -2;
+  let travel = 0, cameraTime = null, composition, crossing = 0;
   const rand = () => (seed = seed*16807 % 2147483647) / 2147483647;
   const clamp = a => Math.max(0,Math.min(1,a));
   const flecks = Array.from({length:115},()=>[rand(),rand(),rand()*turn,rand(),rand()]);
@@ -26,7 +31,8 @@
   }
   // Only allocate the animated portion, keeping the large typographic margin clear.
   function sizeLayer({image,canvas,ctx,left}) {
-    const bounds = image.getBoundingClientRect();
+    // Layout sizes stay constant while the two prints move towards the viewer.
+    const bounds = {width:image.offsetWidth,height:image.offsetHeight};
     const dpr = Math.min(2,window.devicePixelRatio || 1);
     const width = bounds.width*(1860-left)/1860;
     canvas.style.width = width+'px';
@@ -37,7 +43,63 @@
     ctx.setTransform(sx,0,0,canvas.height/845,-left*sx,0);
     ctx.lineJoin = ctx.lineCap = 'round';
   }
-  function resize() {sizeLayer(desk);sizeLayer(delta);paint(desk);paint(delta)}
+  function resize() {
+    sizeLayer(desk);sizeLayer(delta);
+    const dw=desk.image.offsetWidth/scene.clientWidth;
+    const rw=delta.image.offsetWidth/scene.clientWidth;
+    const rh=delta.image.offsetHeight/scene.clientHeight;
+    // Both suns are fixed landmarks in the original prints.
+    const nearSun=1-dw*(1-1722/1862),farSun=1-rw*(1-1363/1860);
+    composition={dw,rw,rh,nearSun,farSun};
+    if(inTransit())project();
+    paint(desk);paint(delta)
+  }
+  const smooth=x=>{const p=clamp(x);return p*p*(3-2*p)};
+  const inTransit=()=>travel!==Number(outside);
+  // One reversible timeline keeps the frame, distant landscape and canvas
+  // aligned even when someone changes direction before the move is over.
+  function project() {
+    const {dw,rh,nearSun,farSun}=composition;
+    const p=smooth(travel);
+    const mobile=dw>1;
+    const zoom=1+(mobile?2.48:4.32)*p*p;
+    const dx=.976*(1-zoom),dy=.24*(1-zoom);
+    room.style.transform='translate3d('+dx*100+'%,'+dy*100+'%,0) scale('+zoom+')';
+    if(!mobile)roomShade.style.setProperty('--shade',smooth((p-.09)/.23));
+    roomShade.style.opacity=mobile?1:1-smooth((p-.71)/.27);
+    // Project the actual five-sided opening, including the shoulder at the sill.
+    const edge=mobile?0:.27*smooth((p-.74)/.26);
+    function corner(x,y) {
+      const u=dx+zoom*(1-dw*(1-x/1862))-(x<1800?edge:0);
+      return (100*u)+'% '+(100*(dy+zoom*y/845))+'%'
+    }
+    aperture.style.clipPath='polygon('+[corner(1493,58),corner(1841,58),
+      corner(1841,544),corner(1657,544),corner(1493,462)].join(',')+')';
+    aperture.style.opacity=smooth(p/.1);
+    // The far bank moves less than the frame. Fill the opening vertically
+    // before the sill leaves the picture, then ease the sun into its final spot.
+    const approach=1-smooth(p/.44);
+    const scale=1-(1-.65/rh)*approach;
+    const x=nearSun+(farSun-nearSun)*p-scale*farSun;
+    const y=(rh-1)*scale*approach;
+    vista.style.transform='translate3d('+x*100+'%,'+y*100+'%,0) scale('+scale+')';
+  }
+  function arrive() {
+    travel=Number(outside);cameraTime=null;
+    home.classList.toggle('travelling',false);
+    room.style.transform=vista.style.transform=aperture.style.clipPath='';
+    roomShade.style.opacity=aperture.style.opacity='';
+    roomShade.style.removeProperty('--shade');
+    paint(outside?delta:desk)
+  }
+  function advance(now) {
+    if(cameraTime!==null){
+      const dt=Math.min(65,now-cameraTime);
+      travel=clamp(travel+dt/(outside?1480:-1360))
+    }
+    cameraTime=now;
+    if(inTransit())project();else arrive()
+  }
   function line(g,x,y,a,b,w,col) {
     g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.lineWidth=w;g.strokeStyle=col;g.stroke();
   }
@@ -186,8 +248,18 @@
   }
   function landscape(g) {
     flight(g,false);water(g,false);
-    // The longer view tracks the vessel as it rows against the current.
-    boat(g,1302+136*cos(time*.137+1.12)+3*sin(time*1.63),629+8*sin(time*.21),1.03);
+    // Start at the vessel's position inside the window, then track it in
+    // the wide shot. Keep the same crossing even if its 31s loop wraps.
+    let x=1302+136*cos(time*.137+1.12)+3*sin(time*1.63),y=629+8*sin(time*.21),size=1.03;
+    if(inTransit()){
+      const {dw,rw,rh}=composition,ratio=dw*rh/(rw*.65);
+      const phase=time/31+.413-crossing;
+      const near=1-smooth(travel);
+      x+=(1363+(1950-564*phase+1.6*sin(time*1.63)-1722)*ratio-x)*near;
+      y+=((391-8*phase)/.65-y)*near;
+      size+=(.525*ratio-size)*near;
+    }
+    boat(g,x,y,size);
     rings=rings.filter(r=>time-r.birth<2.25);
     for(const r of rings){
       const age=time-r.birth;
@@ -198,7 +270,7 @@
     }
   }
   function wave(e) {
-    if(!outside||paused||time-lastRipple<.16)return;
+    if(!outside||inTransit()||paused||time-lastRipple<.16)return;
     const rect=delta.image.getBoundingClientRect();
     const x=1860*(e.clientX-rect.left)/rect.width,y=845*(e.clientY-rect.top)/rect.height;
     if(x>846&&x<1645&&y>507&&y<725){
@@ -211,27 +283,35 @@
     if(layer===desk)studio(g);else landscape(g);
   }
   function tick(now) {
+    if(inTransit())advance(now);
     if(last===null||now-last>=1000/32){
       if(last!==null)time+=Math.min(.075,(now-last)/1000);
       last=now;
-      paint(outside?delta:desk)
+      if(inTransit()){paint(desk);paint(delta)}
+      else paint(outside?delta:desk)
     }
     frame=requestAnimationFrame(tick)
   }
   function schedule() {
-    cancelAnimationFrame(frame);last=null;
+    cancelAnimationFrame(frame);last=cameraTime=null;
     if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
   }
   function switchView() {
+    if(!inTransit())crossing=Math.floor((time+(outside?1.36:0))/31+.413);
     outside=!outside;rings=[];
     home.classList.toggle('outdoors',outside);
     desk.image.setAttribute('aria-hidden',String(outside));
     delta.image.setAttribute('aria-hidden',String(!outside));
     change.querySelector('span').textContent=outside?'Back to desk':'Look outside';
-    paint(outside?delta:desk)
+    if(paused||reduced.matches||!visible||document.hidden||!inTransit())arrive();
+    else{
+      home.classList.toggle('travelling',true);
+      project();paint(desk);paint(delta)
+    }
   }
   function setPaused(value) {
     paused=value;
+    if(paused&&inTransit())arrive();
     motion.setAttribute('aria-label',(paused?'Play':'Pause')+' banner animation');
     motion.innerHTML='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="'+(paused?'M5 3 15 9 5 15Z':'M5 3h2.5v12H5zM10.5 3H13v12h-2.5z')+'"/></svg>';
     schedule()
