@@ -8,12 +8,12 @@
 <meta property="og:type" content="website"><meta name="theme-color" content="#fbf4e5">
 <link rel="canonical" href="https://antukumar100.github.io/portfolio_1/research/">
 <meta property="og:url" content="https://antukumar100.github.io/portfolio_1/research/">
-<meta property="og:image" content="https://antukumar100.github.io/portfolio_1/research/assets/delta.webp">
-<meta property="og:image:alt" content="An indigo boat beneath a vermilion sun on a river in Bangladesh">
+<meta property="og:image" content="https://antukumar100.github.io/portfolio_1/research/assets/desk.webp">
+<meta property="og:image:alt" content="Amartay at his desk with a view of a river in Bangladesh, illustrated in indigo and vermilion">
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 <link rel="preload" href="assets/news.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/news-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/delta.webp" as="image">
+<link rel="preload" href="assets/desk.webp" as="image">
 <link rel="stylesheet" href="style.css">
 <script defer src="assets/research.js"></script><script defer src="assets/districts.js"></script><script defer src="assets/clusters.js"></script><script defer src="assets/projects.js"></script><script defer src="art.js"></script><script defer src="app.js"></script>
 </head><body>
@@ -25,14 +25,19 @@
 </div></header>
 <main>
 <section id="home" class="hero" aria-labelledby="name">
-<div class="scene"><img src="assets/delta.webp" fetchpriority="high" alt="A boatman crosses a river at sunset in Bangladesh. An illustration in the style of a woodcut." width="1860" height="845"><canvas id="river" aria-hidden="true"></canvas></div>
+<div class="scene">
+<img class="desk" src="assets/desk.webp" fetchpriority="high" alt="Amartay at his laptop, illustrated from his photograph in indigo and vermilion. Through the window, a boat crosses a river in Bangladesh." width="1860" height="845">
+<img class="outside" src="assets/delta.webp" fetchpriority="low" alt="A boatman crosses a river at sunset in Bangladesh." aria-hidden="true" width="1860" height="845">
+<canvas id="river" aria-hidden="true"></canvas>
+<button class="window" title="Look outside" type="button" aria-label="Open the river view through the window"></button>
+</div>
 <div class="wrap stage"><div class="intro">
 <div class="overline"><i></i> Statistician &amp; Data Scientist</div>
 <h1 id="name">Amartay<br>Kumar <em>Dhar</em></h1>
 <p>I study how place shapes health in Bangladesh, from the water we drink to the care we can reach.</p>
 <div class="actions"><a class="btn bright" href="#research">Explore research <span aria-hidden="true">↓</span></a><a class="under" href="#about">About me <span aria-hidden="true">↗</span></a></div>
 </div></div>
-<button type="button" class="motion" id="motion" aria-label="Pause river animation"></button>
+<div class="sceneTools"><button class="viewChange" id="viewChange" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 3h15v14h-15zM10 3v14M2.5 8h15"/></svg><span>Look outside</span></button><button type="button" class="motion" id="motion" aria-label="Pause banner animation"></button></div>
 </section>
 <section class="wrap part" id="research">
 <div class="sectionHead"><h2>Selected <em>research</em></h2><a class="under" href="#library">All <span id="studyCount">35</span> studies <span aria-hidden="true">↘</span></a></div>
