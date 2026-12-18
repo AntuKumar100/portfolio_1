@@ -30,7 +30,7 @@ nav{display:flex;gap:clamp(17px,2.3vw,43px);margin-left:auto}nav a{position:rela
 .overline{display:flex;align-items:center;gap:13px}.overline i{background:var(--action);width:37px;height:2px;display:inline-block}
 .hero{isolation:isolate;position:relative;overflow:hidden;background:#fce6c4;min-height:clamp(555px,46.3vw,890px);display:grid;align-items:center;color:#112a46;}
 .scene{position:absolute;bottom:0;right:0;z-index:-2;width:100%;height:100%}
-.scene img,.scene canvas,.scene:after{position:absolute;inset:0;width:100%;height:100%}
+.scene img,.scene:after{position:absolute;inset:0;width:100%;height:100%}
 .scene img{filter:saturate(.94);object-fit:fill}.scene:after{content:'';pointer-events:none;background:linear-gradient(180deg,#fff6e332,transparent 66%),linear-gradient(113deg,#fff7e8dc 0%,#fff6e179 36%,#ffefd812 60%,transparent 76%)}
 .hero .intro{width:max(44%,474px);padding:clamp(48px,4.3vw,90px) 0 clamp(105px,9.6vw,183px);pointer-events:none}.intro .actions a{pointer-events:auto}
 .hero .overline{font-size:clamp(11px,.93vw,15px);letter-spacing:.125em;color:#18314b}.hero .overline i{background:#ce3e1c}
@@ -79,7 +79,7 @@ dialog{border-radius:4px;width:min(890px,95vw);border:0;max-height:91dvh}dialog:
 @media(max-width:720px){
 :root{--head:65px}.wrap{width:88%}.brand{font-size:23px;gap:7px}.brand img{width:36px}.topActions{gap:6px}.topActions .icon{width:34px;height:37px}.btn.cv{padding:8px 13px;min-height:34px;font-size:13px;gap:7px}
 .hero{min-height:0;display:block;background:#fff0d5}.hero .intro{padding:44px 0 0;width:auto}.stage{position:relative;z-index:1;pointer-events:none}.hero .overline{font-size:10.5px;letter-spacing:.11em}.overline i{width:26px}.hero h1{font-size:clamp(66px,14.5vw,96px);line-height:.975;margin:24px 0 10px;letter-spacing:-.055em}.hero h1 br{display:block}.hero p{max-width:min(370px,95%);font-size:16px;line-height:1.54}.hero .actions{margin-top:22px;gap:23px}.hero .actions .btn{padding:13px 18px}.btn{min-height:46px;font-size:14px;padding:13px 18px}.under{font-size:14px}
-.scene{position:relative;margin-top:-23px;bottom:auto;left:auto;right:auto;width:100%;min-width:0;height:auto;aspect-ratio:1.55;overflow:hidden;z-index:0}.scene img,.scene canvas{width:142%;left:auto;right:0;height:100%}.scene:after{background:linear-gradient(#fff0d5,rgba(255,240,213,.5) 12%,transparent 26%)}.hero{display:flex;flex-direction:column}.stage{order:-1}.motion{right:5%;bottom:3%;width:33px;height:33px}
+.scene{position:relative;margin-top:-23px;bottom:auto;left:auto;right:auto;width:100%;min-width:0;height:auto;aspect-ratio:1.55;overflow:hidden;z-index:0}.scene img{width:142%;left:auto;right:0;height:100%}.scene:after{background:linear-gradient(#fff0d5,rgba(255,240,213,.5) 12%,transparent 26%)}.hero{display:flex;flex-direction:column}.stage{order:-1}.motion{right:5%;bottom:3%;width:33px;height:33px}
 [data-theme=dark] .hero{background:#102138}[data-theme=dark] .scene:after{background:linear-gradient(#102138,#10213811 31%,transparent)}
 .part{padding-block:56px}h2{font-size:clamp(42px,9.6vw,60px)}.sectionHead{margin-bottom:24px;gap:10px 16px}.sectionHead .under{font-size:13px}.featureGrid{gap:34px}.micsBand{padding:52px 0}.micsTitle{margin-bottom:28px}.micsTitle h2{font-size:49px}.overline{font-size:11px}
 #micsTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:start;gap:0 10px;padding:4px 0 9px}#micsTabs button{padding:10px 0 8px;font-size:13px;line-height:1.3}#micsTabs button span{font-size:10px}#spread{padding-top:26px;gap:25px;grid-template-columns:minmax(0,1fr)}.plate{padding:22px 18px}.choices,.modes{gap:4px 13px}.choices button,.modes button{font-size:12px}.intervalRows button{min-height:29px}.intervalRows{gap:4px}.lolli{grid-template-columns:7.45em 1fr 3.7em;gap:7px;font-size:12.5px}.lolli b,.keyItem b{font-size:12px}.resultline strong{font-size:43px}.resultline span,.groupRead,.ciText{font-size:13px}.pair{grid-template-columns:1fr;gap:13px}.pair svg{height:226px;width:100%}.pair .mapKey{max-width:100%}.pair select{font-size:16px}
@@ -87,15 +87,19 @@ dialog{border-radius:4px;width:min(890px,95vw);border:0;max-height:91dvh}dialog:
 .projectGrid{grid-template-columns:minmax(0,1fr)}.project{padding-block:24px}.project h3{font-size:29px}.bio,.career{grid-template-columns:1fr;gap:36px}.bio .picture{width:100%;max-width:465px}.picture img{aspect-ratio:1}.career{margin-top:52px}.career h3{margin-bottom:14px}#service{margin-top:48px}summary{font-size:23px;padding:19px 0}.bio p{font-size:16px}.contactLinks{gap:15px 20px;font-size:14px}#contact{padding:55px 0}#contact p{font-size:15px}#email{font-size:clamp(19px,5.4vw,29px)}footer{font-size:11px}
 dialog{max-height:94dvh;width:95vw}.dialogBar{padding:9px 16px;font-size:10px;gap:12px}.dialogBar .icon{width:34px;height:34px}#detailTitle{font-size:clamp(26px,6.5vw,37px)}#detailBody{padding:25px 19px 33px}#detailBody p{font-size:15px}.viz{padding:20px 15px;margin:23px -5px}.rowLabel,.rowLabel b{font-size:12px}.stepGraph{gap:7px}.stepGraph .node{width:48px;height:48px}.stepGraph button{font-size:12px;overflow-wrap:anywhere}.stepGraph:before{top:38px}.geoLayout{grid-template-columns:1fr;gap:10px}.geoLayout svg{height:250px}.readout strong{font-size:37px}.selectRow{margin-bottom:5px}.copyTools{gap:8px}.copyTools .btn{font-size:13px}
 }
-@media(max-width:550px){.feature{display:flex}.feature .print{aspect-ratio:1.46}.caption{align-self:auto;margin:18px 0 10px}.feature h3{font-size:31px}.feature p{font-size:15px}.hero .intro{padding-top:39px}.hero h1{font-size:16vw}.hero .actions{margin-bottom:10px}.scene{margin-top:-3px;aspect-ratio:1.38}.scene img,.scene canvas{width:159.5%}.micsTitle h2{font-size:46px}.hero .actions .btn{font-size:13px;gap:10px}#research .sectionHead{align-items:baseline;gap:7px 20px}#research h2{font-size:9.55vw}#research .sectionHead .under{font-size:12px}.sectionHead .under span[aria-hidden]{font-size:17px}}
+@media(max-width:550px){.feature{display:flex}.feature .print{aspect-ratio:1.46}.caption{align-self:auto;margin:18px 0 10px}.feature h3{font-size:31px}.feature p{font-size:15px}.hero .intro{padding-top:39px}.hero h1{font-size:16vw}.hero .actions{margin-bottom:10px}.scene{margin-top:-3px;aspect-ratio:1.38}.scene img{width:159.5%}.micsTitle h2{font-size:46px}.hero .actions .btn{font-size:13px;gap:10px}#research .sectionHead{align-items:baseline;gap:7px 20px}#research h2{font-size:9.55vw}#research .sectionHead .under{font-size:12px}.sectionHead .under span[aria-hidden]{font-size:17px}}
 @media(max-width:385px){.wrap{width:90%}.topActions{gap:1px}.brand{font-size:21px}.brand img{width:30px}.btn.cv{padding:7px 10px}.hero .actions{gap:16px}.hero .actions .btn{padding:12px 15px}#micsTabs button{font-size:12px}.lolli{font-size:12px;gap:4px}.editorial h3{font-size:35px}.bio .actions{gap:17px}.contactLinks{font-size:13px}.dialogBar{font-size:9px}.viz{padding-inline:11px}.plate{padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 /* Two views of the same river. The window opens onto the landscape. */
 .hero{background:#fff0d5}
-.scene .desk,.scene .outside{transition:opacity .62s ease;pointer-events:none}
+.scene .desk,.scene .outside,.scene canvas{transition:opacity .62s ease;pointer-events:none}
+.scene canvas{position:absolute;inset:auto 0 0 auto;max-width:none}
+.scene #river,.outdoors .scene #deskLife{opacity:0}
+.scene #deskLife,.outdoors .scene #river{opacity:1}
+[data-theme=dark] .scene canvas{filter:brightness(.81) saturate(.8)}
 .hero .scene:after{content:none}.scene{width:100%;min-width:0;right:auto;left:0}
-.scene img,.scene canvas{right:0;left:auto}
+.scene img{right:0;left:auto}
 .scene .desk{opacity:1}.scene .outside,.outdoors .scene .desk{opacity:0}.outdoors .scene .outside{opacity:1}
 .scene .desk,.scene .outside{filter:saturate(.94);mask-image:linear-gradient(90deg,transparent,#0008 22%,#000 52%)}
 .scene .desk{filter:saturate(.89);mask-image:linear-gradient(90deg,transparent 0%,#0005 20%,#000b 38%,#000 51%)}
@@ -109,8 +113,8 @@ dialog{max-height:94dvh;width:95vw}.dialogBar{padding:9px 16px;font-size:10px;ga
 [data-theme=dark] .hero{background:#122740}[data-theme=dark] .scene .desk,[data-theme=dark] .scene .outside{mask-image:linear-gradient(90deg,transparent 9%,#0002 32%,#000d 53%,black 69%);filter:brightness(.79) saturate(.78)}
 @media(min-width:721px){
 .hero{min-height:max(465px,41.2vw)}
-.scene .desk,.hero:not(.outdoors) .scene canvas{width:88%;height:100%}
-.scene .outside,.outdoors .scene canvas{height:auto;width:100%;aspect-ratio:1860/845;top:auto;bottom:0;min-height:100%}
+.scene .desk{width:88%;height:100%}
+.scene .outside{height:auto;width:100%;aspect-ratio:1860/845;top:auto;bottom:0;min-height:100%}
 .hero .intro{width:48%;padding:clamp(46px,4.65vw,90px) 0 clamp(61px,5.7vw,127px)}
 .hero h1{font-size:clamp(75px,7.58vw,155px);line-height:.973;margin:clamp(23px,2.2vw,45px) 0 clamp(10px,1.05vw,23px)}
 .hero p{max-width:min(32vw,538px)}
@@ -119,7 +123,7 @@ dialog{max-height:94dvh;width:95vw}.dialogBar{padding:9px 16px;font-size:10px;ga
 @media(min-width:721px) and (max-width:1100px){
 .hero{min-height:440px}.hero .intro{width:49%;padding:45px 0 58px}.hero h1{font-size:7.8vw}.hero .overline{font-size:10px}.hero p{font-size:15.5px;max-width:min(36vw,360px)}
 .hero .actions{gap:19px;margin-top:23px}.hero .actions .btn{padding:12px 18px;min-height:46px}.hero .actions .under{text-shadow:none}
-.scene .desk,.hero:not(.outdoors) .scene canvas{width:91.5%}
+.scene .desk{width:91.5%}
 }
 @media(min-width:721px) and (max-width:920px){
 .hero{min-height:0}.hero .intro{padding:34px 0 47px}.hero h1{font-size:7.7vw;margin:22px 0 10px}.hero p{font-size:15px;max-width:35vw}.hero .actions{gap:15px;margin-top:19px}.hero .actions a{font-size:13px}.hero .actions .btn{min-height:42px;padding:11px 16px;gap:7px}.sceneTools{gap:6px}.sceneTools .motion{width:32px;height:32px}.viewChange{min-height:32px;font-size:11px;padding:4px 12px}.scene .window{width:17%}
@@ -127,10 +131,10 @@ dialog{max-height:94dvh;width:95vw}.dialogBar{padding:9px 16px;font-size:10px;ga
 @media(min-width:1770px){.hero .wrap{width:85%;max-width:none}.hero h1{font-size:7.45vw}.hero .intro{padding-block:4.5vw 6vw}.hero p{max-width:31vw}}
 @media(max-width:720px){
 .hero .scene{margin-top:1px;aspect-ratio:1.45;width:100%;overflow:hidden}
-.hero .scene .desk,.hero:not(.outdoors) .scene canvas{width:166%;height:100%;right:0}
-.hero .scene .outside,.outdoors .scene canvas{width:152%;height:100%}
-.hero .scene img,[data-theme=dark] .hero .scene img{mask-image:linear-gradient(180deg,transparent 0%,#0009 9%,#000 21%)}
+.hero .scene .desk{width:166%;height:100%;right:0}
+.hero .scene .outside{width:152%;height:100%}
+.hero .scene img,.hero .scene canvas,[data-theme=dark] .hero .scene img{mask-image:linear-gradient(180deg,transparent 0%,#0009 9%,#000 21%)}
 .hero .scene .window{right:2%;width:29%;top:8%;height:49%}.sceneTools{bottom:2.6%;right:4.5%;gap:7px}
 .sceneTools .motion{height:33px;width:33px}.sceneTools .viewChange{min-height:33px;padding:5px 12px;font-size:11.5px}
 }
-@media(max-width:550px){.hero .scene{aspect-ratio:1.31}.hero .scene .desk,.hero:not(.outdoors) .scene canvas{width:169%}.hero .scene .outside,.outdoors .scene canvas{width:168%}}
+@media(max-width:550px){.hero .scene{aspect-ratio:1.31}.hero .scene .desk{width:169%}.hero .scene .outside{width:168%}}
