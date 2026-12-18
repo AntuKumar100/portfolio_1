@@ -384,7 +384,8 @@ window.RESEARCH = [
       "label": "Test a different validation design"
     },
     "code": "https://github.com/AntuKumar100/ml-performance-water-quality-surveys",
-    "demo": "https://ml-performance-water-quality-surveys-amartay.streamlit.app/"
+    "demo": "https://ml-performance-water-quality-surveys-amartay.streamlit.app/",
+    "collection": "Bangladesh MICS 2025"
   },
   {
     "id": "explanations",
@@ -469,9 +470,9 @@ window.RESEARCH = [
     "title": "Interviewer effects and validity of household-reported climate hazards: a cross-sectional study of the Bangladesh Multiple Indicator Cluster Survey 2025",
     "topic": "Environment",
     "method": "Survey measurement",
-    "question": "How much does the interviewer influence a reported hazard?",
-    "summary": "Using MICS 2025 in Bangladesh, this study examines whether reports of climate hazards vary with the person who administers the survey. It asks what that means for the validity of exposure measures.",
-    "insight": "Answers can reflect both underlying conditions and the interview process. The study separates those possibilities before interpreting differences across households.",
+    "question": "Would a different interviewer get the same answer?",
+    "summary": "When a household reports a flood or another climate hazard, the answer becomes a data point on a map. In the Bangladesh MICS 2025 survey, we ask how much those answers vary with the interviewer.",
+    "insight": "A concentration of reports could reflect shared exposure to a hazard, a shared interviewer, or both. Separating these sources of variation helps us judge how to use household reports in climate research.",
     "visual": {
       "kind": "steps",
       "label": "Where variation can enter",
@@ -489,7 +490,8 @@ window.RESEARCH = [
           "Compare reporting patterns to assess the quality of the resulting exposure measure."
         ]
       ]
-    }
+    },
+    "collection": "Bangladesh MICS 2025"
   },
   {
     "id": "rainfall",
@@ -556,30 +558,14 @@ window.RESEARCH = [
     "title": "Divergent spatial patterns of drinking-water contamination and maternal blood lead in Bangladesh: A district-level cluster analysis of the 2025 Multiple Indicator Cluster Survey",
     "topic": "Environment",
     "method": "Cluster analysis · MICS",
-    "question": "Do water hazards and maternal lead exposure overlap?",
-    "summary": "We grouped all 64 districts by environmental characteristics and compared those profiles with blood lead measurements in pregnant women. This let us check whether the same places stood out across different hazards.",
-    "insight": "The metropolitan cluster showed the highest maternal lead burden. The strongest water contamination profile was elsewhere. District patterns alone cannot identify a person’s source of exposure.",
+    "question": "Does the map of drinking-water hazards match the map of maternal blood lead?",
+    "summary": "We grouped Bangladesh’s 64 districts using 11 environmental indicators from MICS 2025. We then looked at blood lead measurements from 1,934 pregnant women. Try switching between the two measures on the map.",
+    "insight": "The four metropolitan districts had the lowest share of water sources above the arsenic threshold and the highest share of women above the blood lead threshold. These comparisons describe groups of districts. They cannot tell us where any one person encountered lead.",
     "visual": {
-      "kind": "bars",
-      "label": "Districts in each environmental profile",
-      "rows": [
-        [
-          "Higher contamination",
-          33
-        ],
-        [
-          "Intermediate",
-          27
-        ],
-        [
-          "Metropolitan",
-          4
-        ]
-      ],
-      "note": "The bars count districts, not individuals. Together they cover all 64 districts.",
-      "unit": " districts",
-      "hi": 64
-    }
+      "kind": "cluster",
+      "label": "One survey, two patterns"
+    },
+    "collection": "Bangladesh MICS 2025"
   },
   {
     "id": "feeding",
@@ -950,33 +936,36 @@ window.RESEARCH = [
     }
   },
   {
+    "id": "antenatal-travel",
+    "status": "Ongoing",
+    "short": "Travel time and gaps in antenatal care",
+    "title": "Estimated travel time, antenatal attendance and missed services in Bangladesh: A cross-sectional study",
+    "topic": "Maternal health",
+    "method": "Bayesian spatial models · MICS 2025",
+    "question": "What does a visit count leave out?",
+    "summary": "Among 9,521 women who had recently given birth, 3,980 reported at least four antenatal visits. But 369 of those women missed a blood pressure check, a urine test or a blood test. We linked the survey to estimates of motorized travel time to the nearest health facility.",
+    "insight": "The adjusted model put attendance at four or more visits 2.89 percentage points lower at 20 minutes than at 10. A more flexible model reduced that gap and its interval included zero. We are examining how much a travel-time estimate can tell us beyond a record of the services women actually received.",
+    "visual": {
+      "kind": "anc",
+      "label": "Which services did women receive?"
+    },
+    "collection": "Bangladesh MICS 2025"
+  },
+  {
     "id": "metals",
     "status": "Ongoing",
-    "short": "Metal exposures during pregnancy",
-    "title": "Greater Dhaka and coastal Bangladesh show opposite metal exposure profiles in pregnant women: Evidence from MICS 2025",
-    "topic": "Environment",
-    "method": "Complex survey analysis",
-    "question": "How do exposure profiles differ between regions?",
-    "summary": "This project compares lead, arsenic, cadmium and mercury measurements among pregnant women in Bangladesh. The analytical sample includes 1,932 women across 1,399 primary sampling units.",
-    "insight": "The analysis is examining geographic contrasts, missing measurements and the sensitivity of adjusted estimates.",
+    "short": "Blood metals in pregnancy",
+    "title": "Blood metals, haemoglobin and anaemia in pregnancy across Bangladesh",
+    "topic": "Maternal health",
+    "method": "Survey weighting · Mixture models",
+    "question": "Does the same metal stand out in every region?",
+    "summary": "In the 2025 Bangladesh Multiple Indicator Cluster Survey (MICS), 1,932 pregnant women had usable measurements for four blood metals. We compared five geographic settings and examined how the metals, separately and together, related to haemoglobin and anaemia.",
+    "insight": "The Dhaka metro group had the highest estimated blood lead concentration. For all four metals together, the interval for the change in haemoglobin included zero. We are checking how collection, laboratory precision and the way we drew the zones affect these comparisons.",
     "visual": {
-      "kind": "steps",
-      "label": "Research plan",
-      "steps": [
-        [
-          "1,932 women",
-          "Restrict the sample to valid blood measurements."
-        ],
-        [
-          "Four metals",
-          "Study each element separately before comparing the exposure profiles."
-        ],
-        [
-          "Regional patterns",
-          "Account for the stratified survey design when comparing settings."
-        ]
-      ]
-    }
+      "kind": "metals",
+      "label": "Blood concentrations across five settings"
+    },
+    "collection": "Bangladesh MICS 2025"
   },
   {
     "id": "gen-z",

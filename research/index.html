@@ -2,58 +2,68 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amartay Kumar Dhar — Statistics &amp; Data Science</title>
-<meta name="description" content="Explore Amartay Kumar Dhar’s work on health, the environment, Bayesian models and human-centered AI. Interactive research from Bangladesh, software, and publications.">
+<meta name="description" content="Amartay Kumar Dhar is a statistician and data scientist in Dhaka. Explore his research on public health, the environment and how people interpret predictions.">
 <meta property="og:title" content="Amartay Kumar Dhar · Research &amp; projects">
-<meta property="og:description" content="Explore the science behind health predictions, from district-level air quality to how people read AI explanations.">
-<meta property="og:type" content="website"><meta name="theme-color" content="#080c17">
+<meta property="og:description" content="Explore the air, water and health of Bangladesh through maps, experiments and interactive research.">
+<meta property="og:type" content="website"><meta name="theme-color" content="#fbf4e5">
 <link rel="canonical" href="https://antukumar100.github.io/portfolio_1/research/">
-<meta property="og:url" content="https://antukumar100.github.io/portfolio_1/research/"><meta property="og:image" content="https://antukumar100.github.io/portfolio_1/research/assets/amartay.jpg"><meta property="og:image:alt" content="Amartay Kumar Dhar">
+<meta property="og:url" content="https://antukumar100.github.io/portfolio_1/research/">
+<meta property="og:image" content="https://antukumar100.github.io/portfolio_1/research/assets/delta.webp">
+<meta property="og:image:alt" content="An indigo boat beneath a vermilion sun on a river in Bangladesh">
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/news.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/news-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/delta.webp" as="image">
 <link rel="stylesheet" href="style.css">
-<script defer src="assets/research.js"></script><script defer src="assets/districts.js"></script><script defer src="assets/projects.js"></script><script defer src="art.js"></script><script defer src="app.js"></script>
+<script defer src="assets/research.js"></script><script defer src="assets/districts.js"></script><script defer src="assets/clusters.js"></script><script defer src="assets/projects.js"></script><script defer src="art.js"></script><script defer src="app.js"></script>
 </head><body>
 <a class="skip" href="#research">Skip to research</a>
 <header class="mast"><div class="wrap nav">
-<a class="brand" href="#home" aria-label="Amartay Kumar Dhar, home"><img width="39" height="39" src="assets/mark.svg" alt=""><span>AK<span>D</span></span></a>
-<nav id="menu" aria-label="Main"><a href="#home" class="active">Home</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<div class="topActions"><button id="theme" class="icon" aria-label="Switch to light theme"><span data-icon="sun"></span></button><a class="btn compact outline" href="assets/Amartay-Dhar-CV.pdf" target="_blank" rel="noopener"><span data-icon="doc"></span>View CV</a><button class="icon mobile" aria-label="Open navigation" aria-controls="menu" aria-expanded="false" id="hamb"><span data-icon="menu"></span></button></div>
+<a class="brand" href="#home" aria-label="Amartay Kumar Dhar, home"><img width="48" height="41" src="assets/mark.svg" alt=""><span>A. K. Dhar</span></a>
+<nav id="menu" aria-label="Main"><a href="#research">Research</a><a href="#mics">MICS studies</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="topActions"><button id="theme" class="icon" aria-label="Switch to dark theme"><span data-icon="moon"></span></button><a class="btn compact cv" href="assets/Amartay-Dhar-CV.pdf" target="_blank" rel="noopener">View CV <span aria-hidden="true">↗</span></a><button class="icon mobile" aria-label="Open navigation" aria-controls="menu" aria-expanded="false" id="hamb"><span data-icon="menu"></span></button></div>
 </div></header>
 <main>
-<section id="home" class="hero">
-<div class="wrap stage">
-<div class="intro">
-<div class="availability"><i></i> Open to PhD &amp; research opportunities</div>
-<h1>Amartay<br>Kumar Dhar<span>.</span></h1>
-<div class="role">Statistician <b>&amp;</b> Data Scientist</div>
-<p>I study how health predictions hold up in new places and how people use them to make decisions.</p>
-<div class="actions"><a href="#research" class="btn bright"><span data-icon="book"></span>Explore research</a><a href="#projects" class="btn outline"><span data-icon="code"></span>View projects</a></div>
-<div class="socials"><a href="https://github.com/AntuKumar100" aria-label="GitHub" data-icon="github"></a><a href="https://www.linkedin.com/in/antukumar/" aria-label="LinkedIn" data-icon="linkedin"></a><a href="https://orcid.org/0009-0000-5980-7149" aria-label="ORCID" data-icon="orcid"></a><a href="mailto:antukumardhar100@gmail.com" aria-label="Email Amartay" data-icon="mail"></a><span class="loc"><span data-icon="pin"></span> Dhaka, Bangladesh</span></div>
-</div>
-<div class="field" aria-label="Interactive mathematical sculpture">
-<canvas id="sculpture" aria-label="A rotating point cloud. Drag to rotate or use the controls to change its shape."></canvas>
-<div class="artcontrols"><button class="icon" id="motion" aria-label="Pause motion"><span data-icon="pause"></span></button><span class="arttext"><span id="shapeName">Torus knot</span><small>Drag to rotate</small></span><div class="shapes" aria-label="Sculpture shape"><button aria-pressed="true" aria-label="Torus knot"></button><button aria-pressed="false" aria-label="Probability surface"></button><button aria-pressed="false" aria-label="Spherical spiral"></button></div></div>
+<section id="home" class="hero" aria-labelledby="name">
+<div class="scene"><img src="assets/delta.webp" fetchpriority="high" alt="A boatman crosses a river at sunset in Bangladesh. An illustration in the style of a woodcut." width="1860" height="845"><canvas id="river" aria-hidden="true"></canvas></div>
+<div class="wrap stage"><div class="intro">
+<div class="overline"><i></i> Statistician &amp; Data Scientist</div>
+<h1 id="name">Amartay<br>Kumar <em>Dhar</em></h1>
+<p>I study how place shapes health in Bangladesh, from the water we drink to the care we can reach.</p>
+<div class="actions"><a class="btn bright" href="#research">Explore research <span aria-hidden="true">↓</span></a><a class="under" href="#about">About me <span aria-hidden="true">↗</span></a></div>
 </div></div>
-<div class="wrap metrics"><a href="#published"><strong id="pubCount">8</strong>Published papers</a><a href="#review"><strong id="revCount">20</strong>Under review</a><a href="#projects"><strong id="projectCount">—</strong>Projects</a><a href="#service"><strong>10</strong>Journals reviewed for</a></div>
+<button type="button" class="motion" id="motion" aria-label="Pause river animation"></button>
 </section>
-<section id="research" class="wrap part"><div class="label">Selected research</div><div class="sectionHead"><h2>Inside the studies<span>.</span></h2><a href="#library" class="textLink">All research <span data-icon="list"></span></a></div>
+<section class="wrap part" id="research">
+<div class="sectionHead"><h2>Selected <em>research</em></h2><a class="under" href="#library">All <span id="studyCount">35</span> studies <span aria-hidden="true">↘</span></a></div>
 <div id="featured" class="featureGrid"></div>
-<div id="library" class="library"><div class="label">Research library</div><div class="sectionHead"><h2>Publications &amp; work in progress<span>.</span></h2></div>
-<div class="filters"><div class="tabs" id="paperTabs" aria-label="Research status"></div><label class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Search papers" aria-label="Search research"></label></div>
-<div class="findRow"><span id="total" aria-live="polite"></span><select id="topic" aria-label="Research topic"><option value="">All topics</option></select></div>
-<div id="paperList"></div><div class="listBottom"><button class="btn outline" id="more">Show more</button></div></div>
 </section>
-<section id="projects" class="part tint"><div class="wrap"><div class="label">Software &amp; applied work</div><div class="sectionHead"><h2>Projects<span>.</span></h2><a href="https://github.com/AntuKumar100?tab=repositories" class="textLink"><span data-icon="github"></span> GitHub</a></div>
+<section class="micsBand" id="mics" aria-label="Bangladesh MICS studies">
+<div class="wrap">
+<div class="overline"><i></i> Bangladesh <span> / </span> MICS 2025</div>
+<div class="micsTitle"><h2>One survey,<br><em>five questions.</em></h2><p>The Multiple Indicator Cluster Survey brings together interviews, water tests and blood samples from across Bangladesh. Here are five ways I’ve used those records to study health.</p></div>
+<div id="micsTabs" aria-label="Choose a MICS study"></div>
+<div id="spread"></div></div></section>
+<section id="library" class="wrap part library">
+<div class="sectionHead"><h2>Research <em>library</em></h2><div class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Search the library" aria-label="Search research"></div></div>
+<div class="filters"><div class="tabs" id="paperTabs" aria-label="Research status"></div><select id="topic" aria-label="Research topic"><option value="">All topics</option></select></div>
+<div class="findRow"><span id="total" aria-live="polite"></span><span>Open any study for the visual summary</span></div>
+<div id="paperList"></div><div class="listBottom"><button class="btn outline" id="more">Show more</button></div>
+</section>
+<section id="projects" class="part tint"><div class="wrap"><div class="sectionHead"><h2>Projects <em>&amp; tools</em></h2><a href="https://github.com/AntuKumar100?tab=repositories" class="under">GitHub <span aria-hidden="true">↗</span></a></div>
 <div id="projectTabs" class="tabs"></div><div id="projectList" class="projectGrid"></div><div class="listBottom"><button class="btn outline" id="moreProjects">Show all projects</button></div></div></section>
-<section id="about" class="wrap part"><div class="bio"><div class="picture"><img loading="lazy" width="960" height="960" src="assets/amartay.jpg" alt="Amartay Kumar Dhar standing outside a campus building"></div><div>
-<div class="label">About me</div><h2>Hi, I’m Amartay<span>.</span></h2><p>My starting point was statistics. During my bachelor’s and master’s at Jahangirnagar University, I became interested in what a model can tell us about the people and places behind the data.</p><p>Today I work on survey data at Development Research Initiative in Dhaka. I also study how models behave when we test them in a new district, or explain the same prediction in a different way.</p><p>I’m seeking doctoral research and applied roles in biostatistics, environmental health, data science and human-centered AI.</p>
-<div class="actions"><a href="assets/Amartay-Dhar-CV.pdf" class="btn bright" download><span data-icon="download"></span>Academic CV</a><a href="assets/Amartay-Dhar-Resume.pdf" class="btn outline" download><span data-icon="download"></span>Résumé</a></div></div></div>
+<section id="about" class="wrap part"><div class="bio"><figure class="picture"><img loading="lazy" width="960" height="960" src="assets/amartay.jpg" alt="Amartay Kumar Dhar on campus"><figcaption>Amartay Kumar Dhar <span>Dhaka, Bangladesh</span></figcaption></figure><div>
+<div class="overline"><i></i> About me</div><h2>Hi, I’m <em>Amartay.</em></h2>
+<p>I studied statistics at Jahangirnagar University. A question I keep coming back to is what happens when a model leaves the place where it was trained. Will it still work in the next district?</p>
+<p>At Development Research Initiative in Dhaka, I work on the surveys behind those models. I write the logic that guides interviews, check records while teams are in the field and analyse the results.</p>
+<p>I’m looking for PhD and applied research opportunities in biostatistics, environmental health and human–AI interaction.</p>
+<div class="actions"><a href="assets/Amartay-Dhar-CV.pdf" class="btn bright" download>Academic CV <span data-icon="download"></span></a><a href="assets/Amartay-Dhar-Resume.pdf" class="under" download>Résumé <span data-icon="download"></span></a></div></div></div>
 <div class="career"><div><h3>Experience</h3><div id="jobs"></div></div><div><h3>Education</h3><div id="degrees"></div><h3 class="toolhead">Technical skills</h3><div id="skills"></div></div></div>
-<div id="service"><div class="label">Beyond the research</div><h2>Recognition &amp; service<span>.</span></h2><div id="achievements"></div></div></section>
-<section id="contact"><div class="wrap"><div class="label">Get in touch</div><h2>Let’s work together<span>.</span></h2><p>For doctoral opportunities, research collaborations and data science roles.</p><div class="actions"><a id="email" href="mailto:antukumardhar100@gmail.com">antukumardhar100@gmail.com</a><button class="icon" id="copyMail" aria-label="Copy email address"><span data-icon="copy"></span></button></div>
-<div class="contactLinks"><a href="https://github.com/AntuKumar100">GitHub</a><a href="https://www.linkedin.com/in/antukumar/">LinkedIn</a><a href="https://orcid.org/0009-0000-5980-7149">ORCID</a><a href="https://www.researchgate.net/profile/Amartay-Kumar-Dhar/research">ResearchGate</a></div>
+<div id="service"><h2>Recognition <em>&amp; service</em></h2><div id="achievements"></div></div></section>
+<section id="contact"><div class="wrap"><div class="overline"><i></i> Contact</div><h2>Let’s <em>talk.</em></h2><p>For doctoral opportunities, collaborations or a conversation about the research.</p><div class="actions"><a id="email" href="mailto:antukumardhar100@gmail.com">antukumardhar100@gmail.com</a><button class="icon" id="copyMail" aria-label="Copy email address"><span data-icon="copy"></span></button></div>
+<div class="contactLinks"><a href="https://github.com/AntuKumar100">GitHub ↗</a><a href="https://www.linkedin.com/in/antukumar/">LinkedIn ↗</a><a href="https://orcid.org/0009-0000-5980-7149">ORCID ↗</a><a href="https://www.researchgate.net/profile/Amartay-Kumar-Dhar/research">ResearchGate ↗</a></div>
 </div></section>
-</main><footer class="wrap"><span>© 2026 Amartay Kumar Dhar</span><a href="#home">Back to top</a></footer>
+</main><footer class="wrap"><span>© 2026 Amartay Kumar Dhar</span><a href="#home">Back to top ↑</a></footer>
 <dialog id="detail" aria-labelledby="detailTitle"><div class="dialogBar"><span id="detailLabel"></span><button class="icon" id="close" aria-label="Close details"><span data-icon="close"></span></button></div><div id="detailBody"></div></dialog>
-<div id="toast" role="status"></div><noscript>JavaScript powers this portfolio. <a href="assets/Amartay-Dhar-CV.pdf">Read the academic CV</a> or <a href="mailto:antukumardhar100@gmail.com">contact Amartay</a>.</noscript>
+<div id="toast" role="status"></div><noscript>JavaScript powers the charts and archive. <a href="assets/Amartay-Dhar-CV.pdf">Read the academic CV</a> or <a href="mailto:antukumardhar100@gmail.com">contact Amartay</a>.</noscript>
 </body></html>

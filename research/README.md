@@ -1,6 +1,6 @@
 # Amartay Kumar Dhar
 
-[Explore the portfolio](https://antukumar100.github.io/portfolio_1/research/) · [Research library](https://antukumar100.github.io/portfolio_1/research/#library) · [Projects](https://antukumar100.github.io/portfolio_1/research/#projects)
+[Explore the portfolio](https://antukumar100.github.io/portfolio_1/research/) · [Bangladesh MICS 2025](https://antukumar100.github.io/portfolio_1/research/#mics) · [Research library](https://antukumar100.github.io/portfolio_1/research/#library) · [Projects](https://antukumar100.github.io/portfolio_1/research/#projects)
 
 A static portfolio of applied statistics, public health research and data science. It runs in the browser with HTML, CSS, JavaScript, Canvas and SVG. All fonts and interactive figures are included.
 
@@ -14,10 +14,17 @@ Open `index.html` or run `python3 -m http.server 8000` from this folder and visi
 - Choose a visual in the same file. The standard figures use bars, intervals or three interactive steps. The air quality, screening, explanation and forecasting studies have dedicated interactions in `app.js`.
 - Edit `assets/projects.js` for projects, experience, recognition and service. Project entries list the ID, title, category, icon, tools, overview, narrative, repository names, optional demo URL and optional linked study ID.
 - Replace the two public PDFs in `assets/` to update the CV and résumé. Keep correspondence, manuscript files, individual records and private contact details outside this folder.
-- The hero animation lives in `art.js`. Theme tokens, responsive layout and reduced-motion styles are in `style.css`.
+- The river animation lives in `art.js`. Theme tokens, responsive layout and reduced-motion styles are in `style.css`.
 
 ## Figure sources
 
 The district explorer uses the study’s aggregate fitted estimates and 95% credible intervals for 2023–2025. The simplified district boundaries are from the Bangladesh Bureau of Statistics and OCHA, 2020. The explanation and field-check examples use fictional profiles. Published studies link to their sources. Findings for manuscripts under review are provisional.
 
-Manrope and IBM Plex Mono are distributed with their font licenses in `assets/`.
+Newsreader, Manrope and IBM Plex Mono are distributed with their font licenses in `assets/`.
+
+
+## Bangladesh MICS 2025
+
+The illustrated collection links five studies from the same survey. The antenatal figure uses weighted service percentages, actual sample counts and adjusted estimates for two travel times. The pregnancy figure reports regional geometric means and 95% confidence intervals. Estimates for blood arsenic, cadmium and mercury remain provisional because of laboratory limitations.
+
+The water and lead map uses the group assignments in `assets/clusters.js`. A district selection displays a group estimate. The website contains no participant records or precise household locations. The map, comparison charts and step diagrams are rendered in the browser. The river and three story covers are original digital illustrations inspired by Bengali relief printing.
