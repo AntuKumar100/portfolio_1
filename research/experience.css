@@ -1,0 +1,115 @@
+/* Work prints share the same paper, ink and type as the research library. */
+.work{padding-top:0}
+.work .sectionHead{border-top:1px solid var(--border);padding-top:clamp(54px,5vw,86px)}
+.work .job{border-top:1px solid var(--line);scroll-margin-top:18px}
+.work .job:last-child{border-bottom:1px solid var(--line)}
+.job>summary{display:flex;align-items:center;gap:clamp(14px,3vw,54px);padding:22px 0;color:var(--ink);letter-spacing:0}
+.job h3{display:grid;grid-template-columns:clamp(84px,9vw,122px) minmax(0,1fr) auto;align-items:center;gap:clamp(18px,2vw,34px);width:100%;font:400 clamp(26px,2.14vw,37px)/1.1 var(--serif);letter-spacing:-.033em;text-wrap:pretty}
+.jobIdentity{display:block}
+.jobRole{display:block;transition:color .22s}
+.jobSpecialty{font-style:italic}.jobSpecialty:before{content:" · "}
+.jobOrg{display:block;font:600 clamp(14px,1.09vw,17px)/1.52 var(--sans);letter-spacing:-.005em;color:var(--soft);margin-top:6px}
+.jobDate,.jobPlace,.sceneKind,.artSteps{font:400 12px/1.45 var(--mono);letter-spacing:.055em}
+.jobDate{color:var(--cyan);white-space:nowrap;text-align:right}
+.job>summary:after{display:block;content:'';flex:0 0 auto;width:36px;height:36px;border:1px solid var(--border);border-radius:50%;color:var(--ink);background:linear-gradient(currentColor,currentColor) center/14px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 14px no-repeat;transition:background-color .18s,border-color .18s,transform .24s}
+.job[open]>summary:after{content:"";background-size:14px 1.5px,0 0}
+.job>summary:is(:hover,:focus-visible):after{color:var(--btnInk);background-color:var(--button);border-color:var(--button)}
+.job>summary:is(:hover,:focus-visible) .jobRole{color:var(--cyan)}
+.jobThumb{position:relative;display:block;aspect-ratio:1.49;background-color:#ebd6aa;overflow:hidden}
+.jobThumb:before{content:"";position:absolute;inset:0;background-image:url(assets/experience.webp);background-size:305.5% 211%;background-position:calc(1.4% + var(--col)*48.6%) calc(2.8% + var(--row)*94.4%)}
+.job[open] .jobThumb{display:none}
+.job[open] h3{grid-template-columns:minmax(0,1fr) auto;font-size:clamp(35px,3.26vw,56px);letter-spacing:-.043em}
+.job[open]>summary{padding:31px 0 24px}
+.job[open] .jobOrg{font-size:clamp(16px,1.3vw,20px)}
+.jobSheet{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:6.2%;padding:0 0 clamp(42px,4.3vw,70px);animation:enter .36s ease-out both}
+.jobText p{font-size:clamp(15px,1.12vw,18px);line-height:1.67;margin-bottom:14px;max-width:65ch}
+.jobText .jobPlace{font-size:11px;line-height:1.55;text-transform:uppercase;letter-spacing:.062em;color:var(--cyan);margin:1px 0 21px}
+.jobText .jobIntro{font:italic 400 clamp(24px,2.04vw,34px)/1.22 var(--serif);color:var(--ink);letter-spacing:-.024em;margin-bottom:19px}
+.jobLinks{display:flex;gap:6px 23px;flex-wrap:wrap;align-items:center;margin-top:17px}
+.jobLinks .under{font-size:13px;gap:6px}
+.jobLinks .under span{font-size:16px}
+.workArt{min-width:0;max-width:618px;width:100%;margin:0;justify-self:end;align-self:start}
+.artBoard{aspect-ratio:605/419;width:100%;overflow:hidden;position:relative;isolation:isolate;background:#edd3a0}
+.artBoard svg,.artBoard canvas{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.artBoard svg{z-index:0}.artBoard canvas{z-index:1}
+[data-theme=dark] .artBoard,[data-theme=dark] .jobThumb{filter:brightness(.90) saturate(.87)}
+.artControls{display:flex;align-items:center;gap:20px;margin-top:10px}
+.playScene{display:grid;place-items:center;border:1px solid var(--border);width:36px;height:36px;flex-shrink:0;border-radius:50%;color:var(--ink)}
+.playScene:hover{color:var(--cyan);border-color:currentColor}
+.playScene span{display:block;margin-left:3px;width:0;height:0;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor}
+.playScene.playing span{width:10px;height:11px;border:solid currentColor;border-width:0 3px;margin:0}
+.artSteps{flex:1;display:flex;gap:11px;min-width:0}
+.artSteps button{flex:1;display:flex;flex-direction:column;align-items:stretch;gap:7px;text-align:left;color:var(--mute);font:600 13px/1.42 var(--sans);padding:9px 0 8px;min-width:0}
+.artSteps button:hover,.artSteps button[aria-pressed=true]{color:var(--cyan)}
+.artSteps i{height:2px;position:relative;background:var(--line)}
+.artSteps i:after{content:'';position:absolute;inset:0;background:var(--action);transform-origin:left;transform:scaleX(var(--progress,0))}
+.artSteps button[aria-pressed=true] i{background:color-mix(in srgb,var(--action) 26%,transparent)}
+.sceneSummary{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--soft);min-height:4.8em}
+.sceneKind{color:var(--cyan);text-transform:uppercase;font-size:10.5px;margin-right:8px;display:inline-block}
+.sceneNote:not([hidden]){animation:inkNote .31s ease-out}
+@keyframes inkNote{from{opacity:.18}to{opacity:1}}
+@media(min-width:876px) and (max-width:1100px){
+ .mast .wrap.nav{width:93%;gap:15px}
+ .mast nav{gap:clamp(12px,1.43vw,17px)}
+ .mast nav a{font-size:13px}
+ .mast .brand{font-size:24px;gap:7px}
+ .mast .brand img{width:36px}
+ .mast .topActions{gap:6px}
+ .mast .cv.btn{font-size:13px;padding:8px 13px}
+ .jobSheet{gap:4%;grid-template-columns:1fr 1fr}
+}
+@media(max-width:875px){
+ .jobSheet{gap:30px;grid-template-columns:1fr}
+ .jobText p{max-width:70ch}
+ .workArt{justify-self:center;max-width:660px}
+ .job h3,.job[open] h3{grid-template-columns:95px minmax(0,1fr);column-gap:18px;row-gap:6px}
+ .jobThumb{grid-row:1/3}
+ .jobDate{grid-area:1/2;text-align:left;font-size:11px}
+ .job[open] h3{grid-template-columns:1fr}
+ .job[open] .jobDate{grid-column:1}
+ .job[open]>summary{padding-bottom:14px}
+ .job[open] .jobOrg{font-size:16px}
+ .job>summary{align-items:flex-start}
+ .job>summary:after{margin-top:15px}
+ .jobSpecialty{font-size:.91em}
+ .job .jobPlace{margin-bottom:16px}
+ .jobIntro{max-width:45ch}
+ .jobLinks{margin-top:12px}
+}
+@media(max-width:720px){
+ .work .sectionHead{padding-top:46px;margin-bottom:23px}
+ .work .sectionHead h2{font-size:clamp(37px,9.55vw,56px)}
+ .job>summary{padding:20px 0;gap:10px}
+ .job>summary:after{width:30px;height:30px}
+ .job h3{grid-template-columns:clamp(58px,17vw,92px) minmax(0,1fr);gap:6px 12px;font-size:22px}
+ .job[open] h3{font-size:31px;row-gap:10px}
+ .job[open]>summary{padding-top:23px}
+ .jobOrg{font-size:12px;margin-top:5px}
+ .jobSpecialty{display:block;font-size:.88em;margin-top:3px}
+ .jobSpecialty:before{content:none}
+ .jobThumb{align-self:start;aspect-ratio:1.42;margin-top:3px}
+ .jobDate{font-size:10.5px}
+ .jobText .jobPlace{font-size:10px}
+ .jobText .jobIntro{font-size:24px}
+ .jobSheet{gap:23px;padding-bottom:27px}
+ .artControls{gap:13px;margin-top:6px}
+ .artSteps{gap:8px}
+ .artSteps button{font-size:12px;min-height:44px;justify-content:center}
+ .playScene{width:37px;height:37px}
+ .sceneSummary{font-size:13px;min-height:6.3em}
+ .sceneKind{display:block;margin-bottom:3px}
+ .jobLinks{column-gap:16px}
+}
+@media(max-width:385px){
+ .job h3{grid-template-columns:53px minmax(0,1fr);column-gap:9px;font-size:21px}
+ .job[open] h3{font-size:29px}
+ .job>summary{gap:6px}
+ .artControls{gap:10px}
+ .artSteps{gap:9px}
+ .artSteps button{font-size:11.5px}
+}
+@media print{
+ .workArt .artControls,.jobThumb,.job>summary:after{display:none}
+ .work .job{break-inside:avoid}
+ .work details::details-content{content-visibility:visible;display:block;height:auto}
+}

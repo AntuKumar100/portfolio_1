@@ -1,6 +1,6 @@
 # Amartay Kumar Dhar
 
-[Explore the portfolio](https://antukumar100.github.io/portfolio_1/research/) · [Bangladesh MICS 2025](https://antukumar100.github.io/portfolio_1/research/#mics) · [Research library](https://antukumar100.github.io/portfolio_1/research/#library) · [Projects](https://antukumar100.github.io/portfolio_1/research/#projects)
+[Explore the portfolio](https://antukumar100.github.io/portfolio_1/research/) · [Bangladesh MICS 2025](https://antukumar100.github.io/portfolio_1/research/#mics) · [Research library](https://antukumar100.github.io/portfolio_1/research/#library) · [Work experience](https://antukumar100.github.io/portfolio_1/research/#experience) · [Projects](https://antukumar100.github.io/portfolio_1/research/#projects)
 
 A static portfolio of applied statistics, public health research and data science. It runs in the browser with HTML, CSS, JavaScript, Canvas and SVG. All fonts and interactive figures are included.
 
@@ -12,7 +12,8 @@ Open `index.html` or run `python3 -m http.server 8000` from this folder and visi
 
 - Edit `assets/research.js` to add a study. Preserve each study’s unique ID so that shared links continue to work. Supported statuses are Published, Under review, Ongoing and Conference. Under review includes submitted manuscripts. Add a DOI, author list, venue and year when a manuscript is published.
 - Choose a visual in the same file. The standard figures use bars, intervals or three interactive steps. The air quality, screening, explanation and forecasting studies have dedicated interactions in `app.js`.
-- Edit `assets/projects.js` for projects, experience, recognition and service. Project entries list the ID, title, category, icon, tools, overview, narrative, repository names, optional demo URL and optional linked study ID.
+- Edit `assets/projects.js` for projects, recognition and service. Project entries list the ID, title, category, icon, tools, overview, narrative, repository names, optional demo URL and optional linked study ID.
+- Each role in the Work experience section of `index.html` has a permanent link, dates, a three-step illustration and related work. Keep the IDs when editing the text. The drawings use a single six-panel print, `assets/experience.webp`. The motion and playback controls live in `experience.js` and the layout in `experience.css`. The scenes pause offscreen and start still when visitors prefer reduced motion. Examples use fictional records and weights.
 - Replace the two public PDFs in `assets/` to update the CV and résumé. Keep correspondence, manuscript files, individual records and private contact details outside this folder.
 - The boat, birds, ripples, lamp dust and laptop trace are drawn in `art.js`. Each animated layer follows the dimensions of its illustration. The pause button controls both scenes, and visitors who prefer reduced motion start with a still frame. Theme tokens, responsive layout and reduced-motion styles are in `style.css`.
 

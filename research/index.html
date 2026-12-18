@@ -14,13 +14,15 @@
 <link rel="preload" href="assets/news.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/news-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/desk.webp?v=4" as="image">
-<link rel="stylesheet" href="style.css?v=20261218.5">
-<script defer src="assets/research.js?v=20261218.4"></script><script defer src="assets/districts.js?v=20261218.4"></script><script defer src="assets/clusters.js?v=20261218.4"></script><script defer src="assets/projects.js?v=20261218.4"></script><script defer src="art.js?v=20261218.4"></script><script defer src="app.js?v=20261218.5"></script>
+<link rel="stylesheet" href="style.css?v=20261218.6">
+<script defer src="assets/research.js?v=20261218.4"></script><script defer src="assets/districts.js?v=20261218.4"></script><script defer src="assets/clusters.js?v=20261218.4"></script><script defer src="assets/projects.js?v=20261218.6"></script><script defer src="art.js?v=20261218.4"></script><script defer src="app.js?v=20261218.6"></script>
+<link rel="stylesheet" href="experience.css?v=20261218.6">
+<script defer src="experience.js?v=20261218.6"></script>
 </head><body>
 <a class="skip" href="#research">Skip to research</a>
 <header class="mast"><div class="wrap nav">
 <a class="brand" href="#home" aria-label="Amartay Kumar Dhar, home"><img width="48" height="41" src="assets/mark.svg?v=20261218.4" alt=""><span>A. K. Dhar</span></a>
-<nav id="menu" aria-label="Main"><a href="#research">Research</a><a href="#mics">MICS studies</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav id="menu" aria-label="Main"><a href="#research">Research</a><a href="#mics">MICS studies</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <div class="topActions"><button id="theme" class="icon" aria-label="Switch to dark theme"><span data-icon="moon"></span></button><a class="btn compact cv" href="assets/Amartay-Dhar-CV.pdf" target="_blank" rel="noopener">View CV <span aria-hidden="true">↗</span></a><button class="icon mobile" aria-label="Open navigation" aria-controls="menu" aria-expanded="false" id="hamb"><span data-icon="menu"></span></button></div>
 </div></header>
 <main>
@@ -56,15 +58,241 @@
 <div class="findRow"><span id="total" aria-live="polite"></span><span>Open any study for the visual summary</span></div>
 <div id="paperList"></div><div class="listBottom"><button class="btn outline" id="more">Show more</button></div>
 </section>
+<section id="experience" class="part work" aria-labelledby="work-title">
+<div class="wrap">
+<div class="sectionHead">
+  <h2 id="work-title">Work <em>experience</em></h2>
+  <a class="under" href="assets/Amartay-Dhar-Resume.pdf" target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a>
+</div>
+<div class="jobList">
+<details class="job" id="work-dri" data-work="dri" open>
+  <summary>
+    <h3><span class="jobThumb" aria-hidden="true" style="--col:0;--row:0"></span><span class="jobIdentity"><span class="jobRole">Junior Officer, Data Analytics</span><span class="jobOrg">Development Research Initiative (dRi)</span></span>
+    <span class="jobDate">Aug 2026 – Present</span></h3>
+  </summary>
+  <div class="jobSheet">
+    <div class="jobText">
+      <p class="jobPlace">Dhaka, Bangladesh</p>
+      <p class="jobIntro">A survey answer can travel a long way before it reaches a report. My job is to catch problems while the field team can still check them.</p>
+      <p>For the final evaluation of a primary health care and nutrition programme, I built the system that connected interviews to the endline analysis. I programmed the questionnaires in SurveyCTO and KoboToolbox, using earlier answers to decide which questions an interviewer should ask next.</p>
+      <p>I wrote Stata checks to flag inconsistent records as they arrived and built a live dashboard for the field team. After review, I cleaned and analysed the data, then used Power BI and presentation slides to explain the findings and their uncertainty to programme and policy teams.</p>
+      <div class="jobLinks"><button type="button" class="under" data-project="fieldwork">Try a field check <span aria-hidden="true">↗</span></button></div>
+    </div>
+    <figure class="workArt" aria-label="Example record">
+      <div class="artBoard" role="img" aria-label="A digital survey form in front of a rural health clinic at sunset.">
+        <svg viewBox="4 4 605 419" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+          <image x="0" y="0" width="1840" height="855" href="assets/experience.webp" preserveAspectRatio="none"/>
+        </svg>
+        <canvas width="908" height="629" aria-hidden="true"></canvas>
+      </div>
+      <figcaption>
+        <div class="artControls">
+          <button class="playScene" type="button" aria-label="Play illustration"><span aria-hidden="true"></span></button>
+          <div class="artSteps" role="group" aria-label="Example record steps">
+            <button type="button" aria-pressed="true"><span>Interview</span><i></i></button><button type="button" aria-pressed="false"><span>Flag</span><i></i></button><button type="button" aria-pressed="false"><span>Verify</span><i></i></button>
+          </div>
+        </div>
+        <div class="sceneSummary"><span class="sceneKind">Example record</span>
+          <span class="sceneNote">A household lists four members. Each person can be interviewed once.</span>
+          <span class="sceneNote" hidden>Six interviews appear in the record. The count triggers a check with the field team.</span>
+          <span class="sceneNote" hidden>The team confirms three interviews. The checked record can now enter the analysis.</span>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+</details>
+<details class="job" id="work-decisions" data-work="decisions">
+  <summary>
+    <h3><span class="jobThumb" aria-hidden="true" style="--col:1;--row:0"></span><span class="jobIdentity"><span class="jobRole">Research Assistant<span class="jobSpecialty">Human–AI decisions</span></span><span class="jobOrg">Jahangirnagar University</span></span>
+    <span class="jobDate">Dec 2024 – Jul 2026</span></h3>
+  </summary>
+  <div class="jobSheet">
+    <div class="jobText">
+      <p class="jobPlace">Supervised by Associate Professor Farhana Akter Bina</p>
+      <p class="jobIntro">If an AI model explains a prediction in two different ways, do people make the same decision?</p>
+      <p>I collected 405 survey responses and trained an XGBoost model to assess stress. I then held its predictions fixed and built a Streamlit experiment that changed how participants saw the explanation. One version named a factor behind the prediction. The other showed what might change the prediction.</p>
+      <p>I analysed 2,000 decisions from 100 participants with mixed-effects models, accounting for the fact that each person made several choices. I also led a study of maternal postnatal care using the 2022 Bangladesh Demographic and Health Survey, published in PLOS One.</p>
+      <div class="jobLinks"><button type="button" class="under" data-paper="explanations">Compare explanations <span aria-hidden="true">↗</span></button><button type="button" class="under" data-paper="postnatal-care">Postnatal care study <span aria-hidden="true">↗</span></button></div>
+    </div>
+    <figure class="workArt" aria-label="Study design">
+      <div class="artBoard" role="img" aria-label="Amartay studies a branching diagram of possible decisions against a dark sky.">
+        <svg viewBox="4 4 605 419" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+          <image x="-613" y="0" width="1840" height="855" href="assets/experience.webp" preserveAspectRatio="none"/>
+        </svg>
+        <canvas width="908" height="629" aria-hidden="true"></canvas>
+      </div>
+      <figcaption>
+        <div class="artControls">
+          <button class="playScene" type="button" aria-label="Play illustration"><span aria-hidden="true"></span></button>
+          <div class="artSteps" role="group" aria-label="Study design steps">
+            <button type="button" aria-pressed="true"><span>Train</span><i></i></button><button type="button" aria-pressed="false"><span>Compare</span><i></i></button><button type="button" aria-pressed="false"><span>Analyse</span><i></i></button>
+          </div>
+        </div>
+        <div class="sceneSummary"><span class="sceneKind">Study design</span>
+          <span class="sceneNote">405 survey responses helped train the stress model. I kept the model fixed for the experiment.</span>
+          <span class="sceneNote" hidden>100 participants saw two ways of explaining the same predictions.</span>
+          <span class="sceneNote" hidden>20 decisions per person gave me 2,000 trials to compare across the two formats.</span>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+</details>
+<details class="job" id="work-environment" data-work="environment">
+  <summary>
+    <h3><span class="jobThumb" aria-hidden="true" style="--col:2;--row:0"></span><span class="jobIdentity"><span class="jobRole">Research Assistant<span class="jobSpecialty">Environmental health</span></span><span class="jobOrg">Jahangirnagar University</span></span>
+    <span class="jobDate">Oct 2024 – Jul 2026</span></h3>
+  </summary>
+  <div class="jobSheet">
+    <div class="jobText">
+      <p class="jobPlace">Supervised by Professor Md. Moyazzem Hossain</p>
+      <p class="jobIntro">Can a model recognise a risk in a place it has never seen?</p>
+      <p>I tested an arsenic screening model on water-quality records from 6,042 households. District codes made the model look more accurate when nearby households appeared in both the training and test data. That advantage disappeared when I held entire areas out for testing.</p>
+      <p>For a second study, I wrote a Gibbs sampler in Python to estimate daily fine-particle pollution across 64 districts. It let me separate seasonal changes from local patterns across 70,144 district-days. I also used SHAP and LIME to examine predictions of digital eye strain among 500 schoolchildren in Dhaka.</p>
+      <div class="jobLinks"><button type="button" class="under" data-paper="arsenic">Test the water model <span aria-hidden="true">↗</span></button><button type="button" class="under" data-paper="air">Explore the air map <span aria-hidden="true">↗</span></button><button type="button" class="under" data-paper="vision">Eye strain study <span aria-hidden="true">↗</span></button></div>
+    </div>
+    <figure class="workArt" aria-label="Screening example">
+      <div class="artBoard" role="img" aria-label="A village hand pump, water ripples and a winding river through rice fields.">
+        <svg viewBox="4 4 605 419" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+          <image x="-1226" y="0" width="1840" height="855" href="assets/experience.webp" preserveAspectRatio="none"/>
+        </svg>
+        <canvas width="908" height="629" aria-hidden="true"></canvas>
+      </div>
+      <figcaption>
+        <div class="artControls">
+          <button class="playScene" type="button" aria-label="Play illustration"><span aria-hidden="true"></span></button>
+          <div class="artSteps" role="group" aria-label="Screening example steps">
+            <button type="button" aria-pressed="true"><span>Sample</span><i></i></button><button type="button" aria-pressed="false"><span>Mix</span><i></i></button><button type="button" aria-pressed="false"><span>Hold out</span><i></i></button>
+          </div>
+        </div>
+        <div class="sceneSummary"><span class="sceneKind">Screening example</span>
+          <span class="sceneNote">Each dot stands for a sampled household. Nearby homes can share the same water conditions.</span>
+          <span class="sceneNote" hidden>A random split can put neighbours on both sides of a test. The model already knows their area.</span>
+          <span class="sceneNote" hidden>Keep one area entirely for testing. Now the model has to predict in a new place.</span>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+</details>
+<details class="job" id="work-field" data-work="field">
+  <summary>
+    <h3><span class="jobThumb" aria-hidden="true" style="--col:0;--row:1"></span><span class="jobIdentity"><span class="jobRole">Quantitative Data Enumerator</span><span class="jobOrg">Bangladesh Institute of Governance and Management (BIGM)</span></span>
+    <span class="jobDate">Aug – Oct 2025</span></h3>
+  </summary>
+  <div class="jobSheet">
+    <div class="jobText">
+      <p class="jobPlace">Fieldwork in two divisions of Bangladesh</p>
+      <p class="jobIntro">Before a response becomes a row in a dataset, someone has to ask the question clearly.</p>
+      <p>I helped revise the questionnaire and interviewed women across 32 villages in two divisions. I recorded their responses and checked the entries for accuracy. Working with the questionnaire in person showed me where the wording of a question could change how someone understood it.</p>
+      <p>In a separate 2026 project for the Bangladesh Institute of Administration and Management (BIAM), I surveyed 224 government officials across 11 upazilas about AI in public services. I also designed a questionnaire and coordinated fieldwork for BIGM’s health governance project. I analysed both surveys using structural equation models.</p>
+      <div class="jobLinks"><button type="button" class="under" data-project="gov">BIAM project <span aria-hidden="true">↗</span></button><button type="button" class="under" data-project="bigm">BIGM project <span aria-hidden="true">↗</span></button></div>
+    </div>
+    <figure class="workArt" aria-label="Illustrative interview">
+      <div class="artBoard" role="img" aria-label="Amartay interviews a woman in a shaded village courtyard and records her answers.">
+        <svg viewBox="4 4 605 419" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+          <image x="0" y="-427" width="1840" height="855" href="assets/experience.webp" preserveAspectRatio="none"/>
+        </svg>
+        <canvas width="908" height="629" aria-hidden="true"></canvas>
+      </div>
+      <figcaption>
+        <div class="artControls">
+          <button class="playScene" type="button" aria-label="Play illustration"><span aria-hidden="true"></span></button>
+          <div class="artSteps" role="group" aria-label="Illustrative interview steps">
+            <button type="button" aria-pressed="true"><span>Draft</span><i></i></button><button type="button" aria-pressed="false"><span>Ask</span><i></i></button><button type="button" aria-pressed="false"><span>Record</span><i></i></button>
+          </div>
+        </div>
+        <div class="sceneSummary"><span class="sceneKind">Illustrative interview</span>
+          <span class="sceneNote">“Do you visit often?” The word “often” might mean every week to one person and every month to another.</span>
+          <span class="sceneNote" hidden>“How many visits did you make last month?” A shared time frame makes answers easier to compare.</span>
+          <span class="sceneNote" hidden>If the answer is two visits, record 2 and check the entry against the response.</span>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+</details>
+<details class="job" id="work-cde" data-work="cde">
+  <summary>
+    <h3><span class="jobThumb" aria-hidden="true" style="--col:1;--row:1"></span><span class="jobIdentity"><span class="jobRole">Research Assistant</span><span class="jobOrg">Center for Development Evaluation (CDE)</span></span>
+    <span class="jobDate">Apr 2023 – May 2025</span></h3>
+  </summary>
+  <div class="jobSheet">
+    <div class="jobText">
+      <p class="jobPlace">Dhaka, Bangladesh</p>
+      <p class="jobIntro">In a survey, one household can stand for many others. How much should each answer count?</p>
+      <p>At CDE I worked with household data from the Bangladesh Demographic and Health Survey and other socioeconomic studies. I helped researchers identify the variables they needed, inspected the records for inconsistencies and prepared datasets for public health and development evaluations.</p>
+      <p>I used Stata, R and Python to analyse the data, accounting for how households were sampled. I turned the results into figures and helped interpret them for policy reports. At the CDE annual conference, I presented work on urban air quality and on how outliers can affect a regression line.</p>
+      <div class="jobLinks"><button type="button" class="under" data-paper="aqi">Compare two cities <span aria-hidden="true">↗</span></button><button type="button" class="under" data-paper="outliers">Explore outliers <span aria-hidden="true">↗</span></button></div>
+    </div>
+    <figure class="workArt" aria-label="Example weights">
+      <div class="artBoard" role="img" aria-label="Three red-roofed houses sit among paddy fields and bends of a river.">
+        <svg viewBox="4 4 605 419" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+          <image x="-613" y="-427" width="1840" height="855" href="assets/experience.webp" preserveAspectRatio="none"/>
+        </svg>
+        <canvas width="908" height="629" aria-hidden="true"></canvas>
+      </div>
+      <figcaption>
+        <div class="artControls">
+          <button class="playScene" type="button" aria-label="Play illustration"><span aria-hidden="true"></span></button>
+          <div class="artSteps" role="group" aria-label="Example weights steps">
+            <button type="button" aria-pressed="true"><span>Count</span><i></i></button><button type="button" aria-pressed="false"><span>Weight</span><i></i></button><button type="button" aria-pressed="false"><span>Estimate</span><i></i></button>
+          </div>
+        </div>
+        <div class="sceneSummary"><span class="sceneKind">Example weights</span>
+          <span class="sceneNote">Imagine three sampled households. One reports access to a service. The simple count is one in three.</span>
+          <span class="sceneNote" hidden>The household with access represents three homes. The other two each represent one.</span>
+          <span class="sceneNote" hidden>With these example weights, three of five represented homes have access. The estimate changes from 33% to 60%.</span>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+</details>
+<details class="job" id="work-teaching" data-work="teaching">
+  <summary>
+    <h3><span class="jobThumb" aria-hidden="true" style="--col:2;--row:1"></span><span class="jobIdentity"><span class="jobRole">Mathematics and ICT Instructor</span><span class="jobOrg">GTFC School and College</span></span>
+    <span class="jobDate">May – Dec 2021</span></h3>
+  </summary>
+  <div class="jobSheet">
+    <div class="jobText">
+      <p class="jobPlace">Savar, Dhaka, Bangladesh</p>
+      <p class="jobIntro">My first classroom was in Savar. During the pandemic, it moved online.</p>
+      <p>I taught twelfth-grade mathematics and information and communication technology at GTFC School and College. Moving from the classroom to online lessons meant explaining each step of a problem to students following along on their own screens.</p>
+      <p>In 2025 I taught two university workshops. In May, more than 150 participants joined my online course on statistics and modelling in R for the Jahangirnagar University Higher Study Club. In October, I taught about 60 participants how to use machine learning in public health research with the Jahangirnagar University Research Society.</p>
+
+    </div>
+    <figure class="workArt" aria-label="Chalkboard example">
+      <div class="artBoard" role="img" aria-label="Amartay works through a triangle construction at the chalkboard with two students.">
+        <svg viewBox="4 4 605 419" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+          <image x="-1226" y="-427" width="1840" height="855" href="assets/experience.webp" preserveAspectRatio="none"/>
+        </svg>
+        <canvas width="908" height="629" aria-hidden="true"></canvas>
+      </div>
+      <figcaption>
+        <div class="artControls">
+          <button class="playScene" type="button" aria-label="Play illustration"><span aria-hidden="true"></span></button>
+          <div class="artSteps" role="group" aria-label="Chalkboard example steps">
+            <button type="button" aria-pressed="true"><span>Base</span><i></i></button><button type="button" aria-pressed="false"><span>Divide</span><i></i></button><button type="button" aria-pressed="false"><span>Solve</span><i></i></button>
+          </div>
+        </div>
+        <div class="sceneSummary"><span class="sceneKind">Chalkboard example</span>
+          <span class="sceneNote">Start with a triangle. Take its base as 6 units and its perpendicular height as 4.</span>
+          <span class="sceneNote" hidden>Draw the height. It splits the triangle into two right triangles, each half of its own rectangle.</span>
+          <span class="sceneNote" hidden>The full rectangle covers 6 × 4 = 24 square units. The triangle takes half, so its area is 12.</span>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+</details>
+</div>
+</div>
+</section>
 <section id="projects" class="part tint"><div class="wrap"><div class="sectionHead"><h2>Projects <em>&amp; tools</em></h2><a href="https://github.com/AntuKumar100?tab=repositories" class="under">GitHub <span aria-hidden="true">↗</span></a></div>
 <div id="projectTabs" class="tabs"></div><div id="projectList" class="projectGrid"></div><div class="listBottom"><button class="btn outline" id="moreProjects">Show all projects</button></div></div></section>
-<section id="about" class="wrap part"><div class="bio"><figure class="picture"><img loading="lazy" width="960" height="960" src="assets/amartay.jpg" alt="Amartay Kumar Dhar on campus"><figcaption>Amartay Kumar Dhar <span>Dhaka, Bangladesh</span></figcaption></figure><div>
+<section id="about" class="wrap part"><div class="bio"><figure class="picture"><img loading="lazy" width="1190" height="1322" src="assets/amartay.jpg?v=6" alt="Woodcut portrait of Amartay Kumar Dhar against a campus arch"><figcaption>Amartay Kumar Dhar <span>Dhaka, Bangladesh</span></figcaption></figure><div>
 <div class="overline"><i></i> About me</div><h2>Hi, I’m <em>Amartay.</em></h2>
 <p>I studied statistics at Jahangirnagar University. A question I keep coming back to is what happens when a model leaves the place where it was trained. Will it still work in the next district?</p>
-<p>At Development Research Initiative in Dhaka, I work on the surveys behind those models. I write the logic that guides interviews, check records while teams are in the field and analyse the results.</p>
+<p>That question connects my research to my work at Development Research Initiative in Dhaka. I see how the wording of a question, the way a household is selected and the checks built into an interview shape the data I eventually analyse.</p>
 <p>I’m looking for PhD and applied research opportunities in biostatistics, environmental health and human–AI interaction.</p>
 <div class="actions"><a href="assets/Amartay-Dhar-CV.pdf" class="btn bright" download>Academic CV <span data-icon="download"></span></a><a href="assets/Amartay-Dhar-Resume.pdf" class="under" download>Résumé <span data-icon="download"></span></a></div></div></div>
-<div class="career"><div><h3>Experience</h3><div id="jobs"></div></div><div><h3>Education</h3><div id="degrees"></div><h3 class="toolhead">Technical skills</h3><div id="skills"></div></div></div>
+<div class="career"><div><h3>Education</h3><div id="degrees"></div></div><div><h3>Technical skills</h3><div id="skills"></div></div></div>
 <div id="service"><h2>Recognition <em>&amp; service</em></h2><div id="achievements"></div></div></section>
 <section id="contact"><div class="wrap"><div class="overline"><i></i> Contact</div><h2>Let’s <em>talk.</em></h2><p>For doctoral opportunities, collaborations or a conversation about the research.</p><div class="actions"><a id="email" href="mailto:antukumardhar100@gmail.com">antukumardhar100@gmail.com</a><button class="icon" id="copyMail" aria-label="Copy email address"><span data-icon="copy"></span></button></div>
 <div class="contactLinks"><a href="https://github.com/AntuKumar100">GitHub ↗</a><a href="https://www.linkedin.com/in/antukumar/">LinkedIn ↗</a><a href="https://orcid.org/0009-0000-5980-7149">ORCID ↗</a><a href="https://www.researchgate.net/profile/Amartay-Kumar-Dhar/research">ResearchGate ↗</a></div>

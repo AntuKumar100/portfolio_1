@@ -36,7 +36,7 @@ theme.onclick=()=>setTheme(document.documentElement.dataset.theme!=='dark');
 function nav(open){$('#menu').classList.toggle('open',open);$('#hamb').innerHTML=icon(open?'close':'menu');$('#hamb').setAttribute('aria-expanded',open);$('#hamb').setAttribute('aria-label',(open?'Close':'Open')+' navigation')}
 $('#hamb').onclick=()=>nav(!$('#menu').classList.contains('open'));$('#menu').onclick=()=>nav(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')nav(false)});
 const navs=all('#menu a');function navState(){let el=navs.filter(a=>$(a.hash).getBoundingClientRect().top<=140).pop();if(el?.hash==='#mics'&&$('#library').getBoundingClientRect().top<=140)el=navs[0];if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)el=navs.at(-1);navs.forEach(a=>a.classList.toggle('active',a===el))}
-addEventListener('scroll',navState,{passive:true});navState();
+addEventListener('scroll',navState,{passive:true});addEventListener('resize',navState);navState();
 const tag=s=>'<span class="tag '+(s==='Under review'?'review':s.toLowerCase())+'">'+s+'</span>';
 const pal=['#e3dcba','#85b0b8','#316b92','#1a385c','#0a1936'];
 function paint(v){let k=Math.min(3.999,Math.max(0,v/25)),i=Math.floor(k);return 'color-mix(in srgb,'+pal[i]+' '+(100*(1-k+i))+'%,'+pal[i+1]+')'}
@@ -154,7 +154,7 @@ function drawProjects(){let shown=projects.filter(p=>category==='All'||p[2]===ca
  $('#moreProjects').hidden=shown.length<=6;$('#moreProjects').textContent=projectCap===6?'Show all '+shown.length+' projects':'Show fewer'}
 tabs('#projectTabs',['All',...new Set(projects.map(p=>p[2]))],category,v=>{category=v;projectCap=6;drawProjects()});$('#moreProjects').onclick=()=>{projectCap=projectCap===6?projects.length:6;drawProjects();if(projectCap===6)$('#projects').scrollIntoView()};drawProjects();
 function positions(list){return list.map(([date,role,org,desc])=>'<div class="position"><small>'+date+'</small><h4>'+role+'</h4><div class="org">'+org+'</div><p>'+desc+'</p></div>').join('')}
-$('#jobs').innerHTML=positions(window.JOBS);$('#degrees').innerHTML=positions([['2024 – 2025','M.Sc. in Statistics and Data Science','Jahangirnagar University, Bangladesh',''],['2019 – 2024','B.Sc. (Honours) in Statistics and Data Science','Jahangirnagar University, Bangladesh','']]);
+$('#degrees').innerHTML=positions([['2024 – 2025','M.Sc. in Statistics and Data Science','Jahangirnagar University, Bangladesh',''],['2019 – 2024','B.Sc. (Honours) in Statistics and Data Science','Jahangirnagar University, Bangladesh','']]);
 $('#skills').innerHTML=[['Statistical modeling','Bayesian inference, MCMC, Stan, multilevel models, survey weights, survival analysis, SEM and forecasting'],['Machine learning','XGBoost, LightGBM, CatBoost, random forests, neural networks, SHAP, LIME and counterfactual explanations'],['Programming & visualization','Python, R, SQL, Stata, JavaScript, Git, Streamlit, Plotly, Power BI, QGIS and LaTeX'],['Data collection & quality','SurveyCTO, KoboToolbox, SPSS, SmartPLS, field monitoring and automated checks']].map(([a,b])=>'<div><b>'+a+'</b>'+b+'</div>').join('');
 $('#achievements').innerHTML=window.ACHIEVEMENTS.map(([title,list],i)=>'<details '+(i===0?'open':'')+'><summary>'+esc(title)+'</summary><ul>'+list.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>').join('');
 const dialog=$('#detail'),body=$('#detailBody');let before=null;
@@ -216,6 +216,7 @@ function route(){
  if(closing){dialog.close();before?.focus?.({preventScroll:true})}
  document.title='Amartay Kumar Dhar — Statistics & Data Science';
  if(closing&&Number.isFinite(history.state?.returnY)){window.scrollTo({top:history.state.returnY,behavior:'instant'});return}
+ const work=document.getElementById(hash);if(work?.matches('details.job'))work.open=true;
  if(hash==='home'){window.scrollTo({top:0});return}
  if(['published','review','ongoing','conference'].includes(hash)){selectStatus(({published:'Published',review:'Under review',ongoing:'Ongoing',conference:'Conference'})[hash]);$('#library').scrollIntoView()}
  else if(hash&&document.getElementById(hash))document.getElementById(hash).scrollIntoView()
