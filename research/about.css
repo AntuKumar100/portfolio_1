@@ -1,0 +1,142 @@
+/* A small, still portrait and room for the biography. */
+#about .bio{grid-template-columns:minmax(0,.78fr) minmax(0,1.32fr);gap:clamp(36px,6.4vw,94px);align-items:center}
+#about .picture{width:100%;max-width:357px;justify-self:center}
+#about .picture img{aspect-ratio:1;object-position:center;box-shadow:0 0 0 5px var(--base),0 0 0 6px var(--border)}
+#about .picture figcaption{margin-top:20px;gap:3px 12px;font-size:11px;line-height:1.5}
+.bioCopy{min-width:0;max-width:68ch}
+#about .bio h2{margin-top:14px}
+#about .bio p{line-height:1.62;margin-top:13px;font-size:clamp(15px,1.14vw,17px)}
+#about .bio .bioLead{font:400 clamp(1.32rem,1.8vw,1.65rem)/1.25 var(--serif);color:var(--ink);letter-spacing:-.018em;margin:16px 0}
+#about .actions{gap:12px 24px;margin-top:24px}
+.inkLink{display:inline;color:var(--cyan);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 58%,transparent);text-align:left}
+.inkLink:hover,.honourLinks button:hover{color:var(--ink)}
+#about .career{margin-top:clamp(43px,4.7vw,70px);display:grid;grid-template-columns:17% 1fr;gap:3.5%;border-block:1px solid var(--line);padding:26px 0 28px}
+#about .career h3{font:480 var(--entry-type)/1.15 var(--serif);letter-spacing:-.03em;margin:0}
+#about #degrees{gap:5%}
+#about .position{border:none;padding:0}
+#about .position small,.contributionBody small{color:var(--cyan);font:400 11.5px/1.45 var(--mono);letter-spacing:.035em}
+#about .position h4{font:650 clamp(15px,1.14vw,17px)/1.4 var(--sans);margin:6px 0 3px}
+#about .position .org{font-size:14px;margin:0}
+#service{margin:0;padding-top:clamp(48px,5.5vw,82px)}
+#service .sectionHead{align-items:center;flex-wrap:nowrap;gap:14px}
+.honourMotion{display:flex;align-items:center;gap:10px;font:600 13px var(--sans);flex-shrink:0}
+.honourMotion .playScene{height:32px;width:32px}
+.honourMotion:hover,.honourMotion:hover .playScene{color:var(--cyan);border-color:currentColor}
+#achievements{margin:0}
+.honourTrio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.3vw,53px)}
+.honourTrio article{display:grid;grid-template-columns:clamp(82px,7.2vw,107px) minmax(0,1fr);gap:0 clamp(13px,1.3vw,20px);grid-template-rows:auto auto 1fr;align-items:start}
+.honourCopy{display:contents}
+.honourPrint{display:block;position:relative;isolation:isolate;width:100%;aspect-ratio:752/496;overflow:hidden;background:#ecd5a4;pointer-events:none}
+.honourTrio .honourPrint{grid-column:1;grid-row:1/3;align-self:center}
+.honourPrint img,.honourPrint svg{position:absolute;display:block;max-width:none;max-height:none;width:204.25532%;height:206.45161%;left:-1.06383%;top:-1.6129%}
+.honourPrint.east img{left:-103.19149%}.honourPrint.south img{top:-104.8387%}
+.honourPrint svg{width:100%;height:100%;top:0;left:0;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+[data-theme=dark] .honourPrint,[data-theme=dark] #about .picture img{filter:brightness(.89) saturate(.9)}
+#achievements .caption{display:block;margin:0 0 5px;font:400 clamp(10px,.76vw,11.5px)/1.45 var(--mono);letter-spacing:.065em;color:var(--cyan);align-self:end}
+.honourTrio h3{font:480 clamp(1.35rem,1.84vw,1.75rem)/1.05 var(--serif);letter-spacing:-.029em;text-wrap:balance}
+.honourTrio p,.honourTrio details{grid-column:1/-1}
+.honourTrio p{margin-top:15px;font-size:clamp(14px,1.09vw,16px);line-height:1.6}
+#achievements .otherMedals{border:0}
+#achievements .otherMedals summary{font:650 13px/1.45 var(--sans);letter-spacing:0;color:var(--cyan);gap:8px;justify-content:flex-start;padding:10px 0 4px;width:fit-content}
+.otherMedals summary:after{font:400 17px/1 var(--sans)}
+.honourLinks{display:flex;flex-wrap:wrap;gap:3px 19px;margin-top:7px}
+.honourLinks button{font:600 13px/1.45 var(--sans);text-align:left;padding:5px 0;color:var(--cyan);border-bottom:1px solid var(--line)}
+.honourLinks span{display:inline-block;margin-left:3px;font-size:15px}
+.serviceRegister{margin-top:clamp(30px,3.15vw,48px);--artWidth:clamp(87px,8vw,116px);--gutter:clamp(18px,2.3vw,34px)}
+.contribution{scroll-margin-top:15px}
+.contribution summary{display:grid;grid-template-columns:var(--artWidth) minmax(0,1fr) auto 31px;gap:var(--gutter);padding:19px 0;align-items:center}
+.contributionHeadline{font:470 clamp(1.4rem,1.95vw,1.83rem)/1.14 var(--serif);letter-spacing:-.028em}
+.contributionHeadline em{font-weight:400}
+.contributionHeadline small{display:block;font:500 clamp(14px,1.03vw,15.5px)/1.5 var(--sans);color:var(--soft);letter-spacing:0;margin-top:5px}
+.openLabel{font:500 12px/1.45 var(--sans);color:var(--mute);letter-spacing:0}
+.contribution summary:after{content:"";width:31px;height:31px;box-sizing:border-box;border:1px solid var(--border);border-radius:50%;background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 12px no-repeat;color:var(--ink);transition:background-color .24s,color .24s}
+#achievements .contribution[open] summary:after{content:"";background-size:12px 1.5px,0 0}
+.contribution summary:is(:hover,:focus-visible):after{background-color:var(--button);color:var(--btnInk)}
+.contributionBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 5%;padding:4px 0 26px;margin-left:calc(var(--artWidth) + var(--gutter));animation:inkNote .32s ease-out}
+.contributionBody h4{font:480 1.32rem/1.2 var(--serif);letter-spacing:-.018em;margin:4px 0 6px}
+.contributionBody p,.contributionBody ul{font-size:14px;line-height:1.6;color:var(--soft)}
+.contributionBody ul{padding:0 0 0 1.15em}
+.contributionBody li{margin:4px 0;break-inside:avoid}
+.contributionBody li::marker{color:var(--cyan)}
+.contributionBody .journals{grid-column:1/-1;columns:2;column-gap:7%;margin:0}
+.contributionBody.threeRoles{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4%}
+@media(max-width:1080px){
+  #about .bio{grid-template-columns:minmax(0,.76fr) minmax(0,1.25fr);gap:5.7%}
+  #about .picture{max-width:320px}
+  #about .career{grid-template-columns:14% 1fr}
+  .honourTrio article{grid-template-columns:76px 1fr;gap:0 13px}
+  #about .actions{gap:11px 18px}
+  #service .openLabel{display:none}
+  .contribution summary{grid-template-columns:var(--artWidth) minmax(0,1fr) 31px}
+}
+@media(max-width:920px){
+  #about .career{display:block}
+  #about .career h3{margin-bottom:18px}
+  .honourTrio{grid-template-columns:1fr;gap:0}
+  .honourTrio article{grid-template-columns:clamp(95px,14vw,124px) 1fr;column-gap:21px;padding:18px 0;border-top:1px solid var(--line);grid-template-rows:auto}
+  .honourTrio .honourPrint{grid-row:1/4;align-self:start;margin-top:3px}
+  .honourTrio p,.honourTrio details{grid-column:2}
+  .honourTrio p{margin-top:6px}
+  #achievements .caption{margin-bottom:4px}
+  #service .sectionHead{margin-bottom:18px}
+  .serviceRegister{--artWidth:clamp(95px,14vw,124px);--gutter:21px;margin-top:10px}
+  .contributionBody.threeRoles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  #about .bio{grid-template-columns:1fr;gap:28px;justify-items:start}
+  #about .picture{width:min(68%,245px);justify-self:start;margin-left:6px}
+  #about .picture figcaption{font-size:10.5px;margin-top:15px}
+  #about .bio h2{margin-top:12px}
+  #about .bio p{font-size:15.5px}
+  #about .actions{gap:13px 19px}
+  #about .actions .jumpHonours{font-size:13px}
+  #about .position+.position{margin-top:17px}
+  .honourMotion .motionText,.openLabel{display:none}
+  .serviceRegister{--artWidth:81px;--gutter:15px}
+  .honourTrio article{grid-template-columns:81px 1fr;column-gap:15px}
+  .contributionBody,.contributionBody.threeRoles{grid-template-columns:1fr;margin-left:0}
+  .contributionBody .journals{columns:1}
+  .contribution summary{align-items:start}
+  .contribution summary:after{margin-top:7px}
+  .contributionHeadline{font-size:1.3rem}
+  .contributionHeadline small{font-size:13.5px}
+}
+@media(max-width:540px){
+  #service .sectionHead h2{font-size:clamp(1.71rem,7.6vw,2.1rem)}
+  #service .sectionHead{gap:5px}
+  .honourMotion .playScene{width:30px;height:30px}
+  .honourTrio .honourPrint{grid-row:1/3;align-self:center}
+  .honourTrio p,.honourTrio details{grid-column:1/-1}
+  .honourTrio p{margin-top:11px}
+  #about .actions{column-gap:16px}
+  .serviceRegister{--artWidth:70px;--gutter:12px}
+  .contribution summary{row-gap:9px;align-items:center}
+  .contributionHeadline{display:contents}
+  .contribution summary .honourPrint{grid-row:1;grid-column:1}
+  .contributionHeadline small{grid-column:1/-1;grid-row:2;margin:0;font-size:14px}
+  .contribution summary:after{grid-row:1;grid-column:3;margin:0}
+}
+@media(max-width:380px){
+  #about .bio .bioLead{font-size:1.24rem}
+  #about .actions{gap:12px 15px}
+  #service .sectionHead h2{font-size:clamp(1.51rem,7.45vw,1.8rem)}
+  .honourTrio article{grid-template-columns:73px 1fr;column-gap:12px}
+  .contributionHeadline{font-size:1.22rem}
+}
+
+.honourPrint svg :is(.inkTrail,.dustRing,.fleck,.fallingLeaf,.soundLine){animation-duration:var(--pace,7s);animation-delay:var(--delay,0s);animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-play-state:paused;opacity:0}
+.honourPrint .inkTrail{animation-name:engravedLine;stroke-dasharray:24 110}
+.honourPrint .fleck{animation-name:briefLight}
+.honourPrint .fallingLeaf{animation-name:campusLeaf;--pace:14s}
+.honourPrint .dustRing{animation-name:inkRipple;transform-box:fill-box;transform-origin:center;--pace:5.3s}
+.honourPrint .soundLine{animation-name:quietTalk;--pace:4.8s}
+.runPrints .honourPrint.inView svg :is(.inkTrail,.dustRing,.fleck,.fallingLeaf,.soundLine){animation-play-state:running}
+@keyframes engravedLine{0%{stroke-dashoffset:25;opacity:0}13%,55%{opacity:.87}74%,100%{stroke-dashoffset:-102;opacity:0}}
+@keyframes briefLight{0%,18%,72%,100%{opacity:0}38%{opacity:.95}48%{opacity:.35}56%{opacity:.68}}
+@keyframes inkRipple{0%{transform:scale(.34);opacity:0}16%{opacity:.96}70%,100%{transform:scale(1.9);opacity:0}}
+@keyframes quietTalk{0%,8%,48%,100%{opacity:0}22%{opacity:.89}33%{opacity:.46}}
+@keyframes campusLeaf{0%{opacity:0;transform:translate(-22px,62px) rotate(-12deg)}14%{opacity:.85}28%{transform:translate(25px,139px) rotate(69deg)}51%{transform:translate(-26px,202px) rotate(135deg);opacity:.67}75%,100%{transform:translate(15px,241px) rotate(209deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  #achievements .contributionBody{animation:none}
+  #service .honourMotion,#achievements .honourPrint svg{display:none}
+}

@@ -15,11 +15,13 @@
 <link rel="preload" href="assets/garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/desk.webp?v=4" as="image">
 <link rel="stylesheet" href="style.css?v=20261220.2">
-<script defer src="assets/research.js?v=20261218.4"></script><script defer src="assets/districts.js?v=20261218.4"></script><script defer src="assets/clusters.js?v=20261218.4"></script><script defer src="assets/projects.js?v=20261218.6"></script><script defer src="art.js?v=20261220.1"></script><script defer src="selected.js?v=20261220.2"></script><script defer src="project-prints.js?v=20261220.3"></script><script defer src="app.js?v=20261220.3"></script>
+<script defer src="assets/research.js?v=20261218.4"></script><script defer src="assets/districts.js?v=20261218.4"></script><script defer src="assets/clusters.js?v=20261218.4"></script><script defer src="assets/projects.js?v=20261220.4"></script><script defer src="art.js?v=20261220.1"></script><script defer src="selected.js?v=20261220.2"></script><script defer src="project-prints.js?v=20261220.3"></script><script defer src="app.js?v=20261220.4"></script>
 <link rel="stylesheet" href="experience.css?v=20261220.1">
 <script defer src="experience.js?v=20261218.6"></script>
 <link rel="stylesheet" href="selected.css?v=20261220.2">
-<link rel="stylesheet" href="projects.css?v=20261220.3">
+<link rel="stylesheet" href="projects.css?v=20261220.4">
+<link rel="stylesheet" href="about.css?v=20261220.4">
+<script defer src="about.js?v=20261220.4"></script>
 </head><body>
 <a class="skip" href="#research">Skip to research</a>
 <header class="mast"><div class="wrap nav">
@@ -319,14 +321,142 @@
   <div id="projectTabs" class="tabs" role="group" aria-label="Filter projects"></div>
   <button id="projectMotion" type="button" aria-controls="projectList"><span class="playScene" aria-hidden="true"><span></span></span><span class="motionLabel">Play illustrations</span></button>
 </div><div id="projectList" class="projectGrid"></div><div class="listBottom"><button class="btn outline" type="button" aria-expanded="false" aria-controls="projectList" id="moreProjects">Show all projects</button></div></div></section>
-<section id="about" class="wrap part"><div class="bio"><figure class="picture"><img loading="lazy" width="1190" height="1322" src="assets/amartay.jpg?v=6" alt="Woodcut portrait of Amartay Kumar Dhar against a campus arch"><figcaption>Amartay Kumar Dhar <span>Dhaka, Bangladesh</span></figcaption></figure><div>
-<div class="overline"><i></i> About me</div><h2>Hi, I’m <em>Amartay.</em></h2>
-<p>I studied statistics at Jahangirnagar University. A question I keep coming back to is what happens when a model leaves the place where it was trained. Will it still work in the next district?</p>
-<p>That question connects my research to my work at Development Research Initiative in Dhaka. I see how the wording of a question, the way a household is selected and the checks built into an interview shape the data I eventually analyse.</p>
-<p>I’m looking for PhD and applied research opportunities in infectious disease modelling, biostatistics, environmental health and explainable AI.</p>
-<div class="actions"><a href="assets/Amartay-Dhar-CV.pdf" class="btn bright" download>Academic CV <span data-icon="download"></span></a><a href="assets/Amartay-Dhar-Resume.pdf" class="under" download>Résumé <span data-icon="download"></span></a></div></div></div>
-<div class="career"><h3>Education</h3><div id="degrees"></div></div>
-<div id="service"><h2>Recognition <em>&amp; service</em></h2><div id="achievements"></div></div></section>
+<section id="about" class="wrap part" aria-labelledby="aboutTitle">
+  <div class="bio">
+    <figure class="picture">
+      <img loading="lazy" decoding="async" width="1254" height="1254" src="assets/amartay-campus.webp" alt="Woodcut portrait of Amartay Kumar Dhar in an indigo shirt on campus">
+      <figcaption>Amartay Kumar Dhar <span>Dhaka, Bangladesh</span></figcaption>
+    </figure>
+    <div class="bioCopy">
+      <div class="overline"><i></i> About me</div>
+      <h2 id="aboutTitle">Hi, I’m <em>Amartay.</em></h2>
+      <p class="bioLead">I’m a statistician in Dhaka. I want to know whether a model that works in one district will still work in the next.</p>
+      <p>In my <button type="button" class="inkLink" data-paper="arsenic">arsenic screening study</button>, adding a district code helped a model predict which households had unsafe water. When I tested it in districts the model had never seen, that advantage reversed.</p>
+      <p>I’ve collected survey data in 32 villages. Now, at Development Research Initiative, I build checks that help field teams catch problems while interviews are still underway.</p>
+      <p>I’m looking for PhD and applied research opportunities in infectious disease modelling, biostatistics, environmental health and explainable AI.</p>
+      <div class="actions">
+        <a href="assets/Amartay-Dhar-CV.pdf" class="btn bright" download>Academic CV <span data-icon="download"></span></a>
+        <a href="assets/Amartay-Dhar-Resume.pdf" class="under" download>Résumé <span data-icon="download"></span></a>
+        <a href="#service" class="under jumpHonours">Recognition <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="career">
+    <h3>Education</h3>
+    <div id="degrees">
+      <div class="position"><small>2024 – 2025</small><h4>M.Sc. in Statistics and Data Science</h4><div class="org">Jahangirnagar University, Bangladesh</div></div>
+      <div class="position"><small>2019 – 2024</small><h4>B.Sc. (Honours) in Statistics and Data Science</h4><div class="org">Jahangirnagar University, Bangladesh</div></div>
+    </div>
+  </div>
+  <section id="service" aria-labelledby="recognitionTitle">
+    <div class="sectionHead">
+      <h2 id="recognitionTitle">Recognition <em>&amp; service</em></h2>
+      <button type="button" class="honourMotion" aria-controls="achievements" aria-label="Pause recognition illustrations" hidden><span class="playScene" aria-hidden="true"><span></span></span><span class="motionText">Pause illustrations</span></button>
+    </div>
+    <div id="achievements">
+      <div class="honourTrio">
+        <article>
+          <div class="honourPrint" data-engraving="scholarship" aria-hidden="true"><img src="assets/recognition.webp" loading="lazy" decoding="async" alt=""></div>
+          <div class="honourCopy">
+            <div class="caption">Jahangirnagar University</div>
+            <h3>Academic scholarship</h3>
+            <p>I received the University Supplementary Scholarship for academic excellence.</p>
+          </div>
+        </article>
+        <article>
+          <div class="honourPrint east" data-engraving="medal" aria-hidden="true"><img src="assets/recognition.webp" loading="lazy" decoding="async" alt=""></div>
+          <div class="honourCopy">
+            <div class="caption">Kaggle notebooks</div>
+            <h3>Four bronze medals</h3>
+            <p>Kaggle featured my <button type="button" class="inkLink" data-project="iris">Iris classification notebook</button>. It passed 1,000 views and 50 forks.</p>
+            <details class="otherMedals"><summary>Other medal-winning projects</summary>
+              <div class="honourLinks">
+                <button type="button" data-project="image-classification">Image classification <span aria-hidden="true">↗</span></button>
+                <button type="button" data-project="cost-of-living">Global cost of living <span aria-hidden="true">↗</span></button>
+                <button type="button" data-project="breast-cancer">Breast cancer prediction <span aria-hidden="true">↗</span></button>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article>
+          <div class="honourPrint south" data-engraving="hackathon" aria-hidden="true"><img src="assets/recognition.webp" loading="lazy" decoding="async" alt=""></div>
+          <div class="honourCopy">
+            <div class="caption">National Disaster Hackathon 2.0</div>
+            <h3>Top 25 team</h3>
+            <p>My team earned a place in the top 25 in this competition organized by Forewarn Bangladesh.</p>
+          </div>
+        </article>
+      </div>
+      <div class="serviceRegister">
+        <details class="contribution" id="peer-review">
+          <summary>
+            <span class="honourPrint south east" data-engraving="peer" aria-hidden="true"><img src="assets/recognition.webp" loading="lazy" decoding="async" alt=""></span>
+            <span class="contributionHeadline"><span>Peer review for <em>10 journals</em></span><small>Including <i>Scientific Reports</i>, <i>BMC Public Health</i> and <i>npj Mental Health Research</i></small></span>
+            <span class="openLabel">All journals</span>
+          </summary>
+          <div class="contributionBody">
+            <ul class="journals">
+              <li>BMC Public Health</li><li>Scientific Reports</li><li>npj Mental Health Research</li>
+              <li>Discover Public Health</li><li>Discover Artificial Intelligence</li><li>Discover Sustainability</li>
+              <li>Journal of Epidemiology and Global Health</li><li>Journal of Cardiothoracic Surgery</li>
+              <li>Journal of the Egyptian Public Health Association</li><li>SN Social Sciences</li>
+            </ul>
+          </div>
+        </details>
+        <details class="contribution" id="workshops">
+          <summary>
+            <span class="honourPrint" data-engraving="teaching" aria-hidden="true"><img src="assets/service.webp" loading="lazy" decoding="async" alt=""></span>
+            <span class="contributionHeadline"><span>Teaching <em>&amp; workshops</em></span><small>I taught R to more than 150 participants and machine learning for public health to around 60.</small></span>
+            <span class="openLabel">Two workshops</span>
+          </summary>
+          <div class="contributionBody">
+            <div><small>October 2025</small><h4>Machine Learning Research on Public Health Data</h4><p>I taught a workshop for around 60 participants at the Jahangirnagar University Research Society.</p></div>
+            <div><small>May 2025</small><h4>R for Researchers</h4><p>I taught statistics and modelling in R to more than 150 participants at the Jahangirnagar University Higher Study Club.</p></div>
+          </div>
+        </details>
+        <details class="contribution" id="presentations">
+          <summary>
+            <span class="honourPrint east" data-engraving="talk" aria-hidden="true"><img src="assets/service.webp" loading="lazy" decoding="async" alt=""></span>
+            <span class="contributionHeadline"><span>Two <em>conference presentations</em></span><small>I presented studies on air quality and robust regression at the 2024 CDE Annual Conference.</small></span>
+            <span class="openLabel">Studies &amp; events</span>
+          </summary>
+          <div class="contributionBody">
+            <div><small>December 2024</small><h4>CDE Annual Conference</h4><p>Bangladesh University of Professionals</p>
+              <div class="honourLinks">
+                <button type="button" data-paper="aqi">Air quality in Dhaka and Beijing <span aria-hidden="true">↗</span></button>
+                <button type="button" data-paper="outliers">Robust regression with outliers <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+            <div><small>December 2024</small><h4>DEVTHON 5.0</h4><p>I represented the Center for Development Evaluation at Bangladesh University of Professionals.</p></div>
+          </div>
+        </details>
+        <details class="contribution" id="volunteering">
+          <summary>
+            <span class="honourPrint south" data-engraving="volunteer" aria-hidden="true"><img src="assets/service.webp" loading="lazy" decoding="async" alt=""></span>
+            <span class="contributionHeadline"><span>Leadership <em>&amp; volunteering</em></span><small>Deputy Youth Leader at Red Crescent Youth and Joint Secretary of the Higher Study Club.</small></span>
+            <span class="openLabel">Three roles</span>
+          </summary>
+          <div class="contributionBody threeRoles">
+            <div><small>March 2025 – March 2026</small><h4>Deputy Youth Leader</h4><p>Red Crescent Youth, Jahangirnagar University</p></div>
+            <div><small>September 2023 – August 2024</small><h4>Joint Secretary</h4><p>Jahangirnagar University Higher Study Club</p></div>
+            <div><small>Selected September 2020</small><h4>Campus committee member</h4><p>Pathshala, Jahangirnagar University</p></div>
+          </div>
+        </details>
+        <details class="contribution" id="courses">
+          <summary>
+            <span class="honourPrint south east" data-engraving="study" aria-hidden="true"><img src="assets/service.webp" loading="lazy" decoding="async" alt=""></span>
+            <span class="contributionHeadline"><span>Courses <em>&amp; certificates</em></span><small>Python, machine learning, natural language processing and presentation design.</small></span>
+            <span class="openLabel">Six courses</span>
+          </summary>
+          <div class="contributionBody">
+            <div><h4>DataCamp</h4><ul><li>Natural Language Processing in Python</li><li>Supervised Learning with scikit-learn</li><li>Unsupervised Learning in Python</li><li>Intermediate Python</li><li>Introduction to Python</li></ul></div>
+            <div><h4>Bohubrihi</h4><p>PowerPoint Masterclass</p></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</section>
 <section id="contact"><div class="wrap"><div class="overline"><i></i> Contact</div><h2>Let’s <em>talk.</em></h2><p>For doctoral opportunities, collaborations or a conversation about the research.</p><div class="actions"><a id="email" href="mailto:antukumardhar100@gmail.com">antukumardhar100@gmail.com</a><button class="icon" id="copyMail" aria-label="Copy email address"><span data-icon="copy"></span></button></div>
 <div class="contactLinks"><a href="https://github.com/AntuKumar100">GitHub ↗</a><a href="https://www.linkedin.com/in/antukumar/">LinkedIn ↗</a><a href="https://orcid.org/0009-0000-5980-7149">ORCID ↗</a><a href="https://www.researchgate.net/profile/Amartay-Kumar-Dhar/research">ResearchGate ↗</a></div>
 </div></section>

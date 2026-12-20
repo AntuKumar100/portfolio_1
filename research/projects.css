@@ -7,26 +7,19 @@
 #projectMotion:hover,#projectMotion:hover .playScene{color:var(--cyan);border-color:currentColor}
 #projectMotion .playScene{width:32px;height:32px}
 #projectMotion .playScene.playing span{height:10px;width:9px}
-#projects .projectGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(35px,3.4vw,52px) clamp(22px,2.9vw,42px);margin-top:clamp(23px,2.3vw,34px)}
-#projects .project{display:flex;gap:0;padding:0;border:0;align-items:stretch;min-width:0;scroll-margin-top:20px}
 .projectPlate{display:block;position:relative;overflow:hidden;isolation:isolate;width:100%;aspect-ratio:601/417;flex-shrink:0;background:#efce95;pointer-events:none}
 .projectPlate img,.projectPlate canvas{display:block;position:absolute;max-width:none;max-height:none;pointer-events:none}
 .projectPlate img{width:305.99002%;height:204.7962%;left:calc(-.99834% - var(--col)*101.99667%);top:calc(-1.19904% - var(--row)*102.3981%)}
 .projectPlate.notebook img{width:101.99667%;height:102.3981%;left:-.99834%;top:-1.19904%}
 .projectPlate canvas{inset:0;width:100%;height:100%}
 [data-theme=dark] .projectPlate{filter:brightness(.91) saturate(.9)}
-.project .projectTop{width:100%;justify-content:space-between;margin:16px 0 8px;font-size:11px;letter-spacing:.095em;line-height:1.5}
-.projectTop .projGo{position:static;font:normal 21px/1 Arial;color:var(--ink);margin-right:2px}
-.project h3{line-height:1.09;overflow-wrap:anywhere;text-wrap:pretty}
 .project h3 button{font:inherit;letter-spacing:inherit;text-align:left}
 .project h3 button:after{content:"";position:absolute;inset:0;cursor:pointer}
 .project h3 button:focus-visible{outline:0}
 .project h3 button:focus-visible:after{outline:3px solid var(--blue);outline-offset:6px}
 .project:focus-within h3,.project:focus-within .projGo{color:var(--cyan)}
-#projects .project p{margin:10px 0 16px;line-height:1.58;font-size:clamp(14px,1.09vw,16px)}
-#projects .project .stack{padding-top:12px;border-top:1px solid var(--line);font-size:clamp(11px,.9vw,13px);letter-spacing:-.01em}
 #projects .listBottom{margin-top:clamp(36px,4vw,56px)}
-.projectSpread{display:grid;grid-template-columns:minmax(0,1.09fr) minmax(0,1fr);gap:clamp(21px,2.7vw,37px);align-items:start;margin-top:24px}
+.projectSpread{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(21px,2.7vw,37px);align-items:start;margin-top:24px}
 .projectText .question{margin:0 0 14px;font-size:clamp(1.33rem,1.68vw,1.62rem);line-height:1.18;text-wrap:pretty}
 #detailBody .projectText p{font-size:15px;line-height:1.68}
 .projectStory{margin:0;min-width:0}
@@ -39,7 +32,6 @@
 .projectStory figcaption span[aria-hidden=false]{animation:inkNote .35s ease-out both}
 .projectSpread+.copyTools{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
 @media(max-width:1000px){
-  #projects .projectGrid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4.5%}
   .projectBar{align-items:flex-start}
   #projectMotion{margin-top:5px}
   #projectTabs{column-gap:19px}
@@ -51,7 +43,7 @@
 }
 @media(max-width:760px){
   .projectSpread{grid-template-columns:1fr;gap:20px;margin-top:18px}
-  .projectStory{max-width:490px;width:100%;justify-self:center}
+  .projectStory{max-width:304px;width:100%;justify-self:center}
   .projectText .question{margin-bottom:10px}
   .projectBar{gap:8px;border-bottom:0}
   #projectTabs{column-gap:18px;row-gap:3px}
@@ -59,10 +51,6 @@
   .projectStory figcaption{font-size:1.15rem}
 }
 @media(max-width:580px){
-  #projects .projectGrid{grid-template-columns:minmax(0,1fr);row-gap:34px;margin-top:22px}
-  .project .projectTop{margin:14px 0 7px}
-  #projects .project p{font-size:15px;margin:9px 0 15px}
-  #projects .project .stack{font-size:12px}
   #projects .sectionHead{margin-bottom:13px}
   #projectTabs button{font-size:13px}
   #projectTabs{column-gap:15px}
@@ -75,8 +63,6 @@
   .projectStory .playScene{width:30px;height:30px}
   .projectStory .artSteps button{font-size:10.5px}
   #projectTabs{column-gap:12px}
-  .project .projectTop{font-size:10.5px}
-  #projects .project .stack{font-size:11.5px}
 }
 @media(prefers-reduced-motion:reduce){.projectStory figcaption span,.project *{animation:none!important;transition:none!important}}
 
@@ -100,4 +86,43 @@
   #projectTabs button{font-size:12px}
   #projectTabs sup{margin-left:2px;font-size:9px}
   #projectMotion .playScene{width:32px;height:32px}
+}
+
+/* Compact catalogue. Titles and descriptions carry the hierarchy. */
+#projects .projectGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(30px,4.5vw,64px);margin-top:0}
+#projects .project{display:grid;grid-template-columns:clamp(124px,11.1vw,157px) minmax(0,1fr);align-items:start;align-content:start;gap:0 clamp(17px,1.6vw,24px);padding:clamp(23px,2.1vw,32px) 0;min-width:0;scroll-margin-top:8px;border-top:0;border-bottom:1px solid var(--line)}
+#projects .projectPlate{grid-column:1;grid-row:1/5;margin-top:2px}
+#projects .projectTop,#projects .project h3,#projects .project p,#projects .project .stack{grid-column:2}
+.project .projectTop{width:100%;justify-content:space-between;margin:0 0 6px;font-size:10.5px;line-height:1.5;letter-spacing:.08em}
+.projectTop .projGo{position:static;font:normal 18px/1 Arial;color:var(--ink);margin-right:2px}
+#projects .project h3{font-size:clamp(1.36rem,1.76vw,1.65rem);line-height:1.12;overflow-wrap:anywhere;text-wrap:pretty}
+#projects .project p{margin:9px 0 11px;line-height:1.52;font-size:clamp(14px,1.05vw,15.5px)}
+#projects .project .stack{margin:0;padding:0;border:0;font:400 clamp(11px,.9vw,12.5px)/1.5 var(--mono);letter-spacing:-.013em}
+@media(max-width:1080px) and (min-width:901px){
+  #projects .projectGrid{column-gap:30px}
+  #projects .project{grid-template-columns:108px minmax(0,1fr);column-gap:15px}
+}
+@media(max-width:900px){
+  #projects .projectGrid{grid-template-columns:1fr}
+  #projects .project{grid-template-columns:clamp(110px,18vw,145px) minmax(0,1fr);column-gap:22px}
+  #projects .project p{max-width:65ch}
+}
+@media(max-width:760px){
+  .projectBar{border-bottom:1px solid var(--line)}
+  .projectStory .projectPlate{width:min(100%,262px);margin-inline:auto}
+  .projectStory:has(.outlierHandle){max-width:262px}
+}
+@media(max-width:540px){
+  #projects .project{grid-template-columns:clamp(82px,24.5vw,109px) minmax(0,1fr);gap:0 15px;padding:21px 0 22px}
+  #projects .projectPlate{grid-row:1/3;margin:0;align-self:center}
+  #projects .projectTop{margin:0 0 3px;font-size:10px;gap:6px}
+  #projects .project h3{font-size:clamp(1.27rem,5.6vw,1.48rem);align-self:start;letter-spacing:-.027em}
+  #projects .project p,#projects .project .stack{grid-column:1/-1}
+  #projects .project p{font-size:14.5px;margin:12px 0 9px}
+  #projects .project .stack{font-size:11.5px}
+}
+@media(max-width:355px){
+  #projects .project{column-gap:12px}
+  #projects .project h3{font-size:1.18rem}
+  #projects .projectTop{font-size:9px}
 }

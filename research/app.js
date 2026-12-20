@@ -178,9 +178,6 @@ all('#projectTabs button').forEach((button,i)=>{
   button.setAttribute('aria-label',projectCategories[i]+', '+count+' projects');
 });
 window.ProjectPrints.filter('All');
-function positions(list){return list.map(([date,role,org,desc])=>'<div class="position"><small>'+date+'</small><h4>'+role+'</h4><div class="org">'+org+'</div><p>'+desc+'</p></div>').join('')}
-$('#degrees').innerHTML=positions([['2024 – 2025','M.Sc. in Statistics and Data Science','Jahangirnagar University, Bangladesh',''],['2019 – 2024','B.Sc. (Honours) in Statistics and Data Science','Jahangirnagar University, Bangladesh','']]);
-$('#achievements').innerHTML=window.ACHIEVEMENTS.map(([title,list],i)=>'<details '+(i===0?'open':'')+'><summary>'+esc(title)+'</summary><ul>'+list.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>').join('');
 const dialog=$('#detail'),body=$('#detailBody');let before=null;
 const external=(url,name,ico='')=>'<a class="btn compact outline" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+(ico?icon(ico):'')+esc(name)+'</a>';
 function copyButton(id,text){return '<button class="btn compact outline" id="'+id+'">'+icon('copy')+text+'</button>'}
@@ -241,7 +238,7 @@ function route(){
  if(closing){dialog.close();before?.focus?.({preventScroll:true})}
  document.title='Amartay Kumar Dhar — Statistics & Data Science';
  if(closing&&Number.isFinite(history.state?.returnY)){window.scrollTo({top:history.state.returnY,behavior:'instant'});return}
- const work=document.getElementById(hash);if(work?.matches('details.job'))work.open=true;
+ const work=document.getElementById(hash);if(work?.matches('details.job,details.contribution'))work.open=true;
  if(hash==='home'){window.scrollTo({top:0});return}
  if(['published','review','ongoing','conference'].includes(hash)){selectStatus(({published:'Published',review:'Under review',ongoing:'Ongoing',conference:'Conference'})[hash]);$('#library').scrollIntoView()}
  else if(hash&&document.getElementById(hash))document.getElementById(hash).scrollIntoView()
