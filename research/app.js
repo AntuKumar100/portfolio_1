@@ -64,13 +64,6 @@ $('#diseaseStudies').innerHTML=[...outbreakStudies].map(([id,label])=>{
  const p=papers.find(study=>study.id===id);
  return '<button type="button" data-paper="'+p.id+'"><span>'+label+'</span><small>'+esc(p.status)+'</small><span aria-hidden="true">↗</span></button>';
 }).join('');
-const stories=[
- ['air','Air quality','Where does the monsoon clear the air?','Explore a Bayesian spatio-temporal model of air pollution across 64 districts, one season at a time.'],
- ['postnatal-care','Maternal health','Who gets care after giving birth?','See how I used machine learning and SHAP to study gaps in postnatal care in Bangladesh.'],
- ['explanations','Explainable AI','What makes a prediction useful?','Compare two explanations of the same prediction and see how 100 people responded across 2,000 decisions.']
-];
-$('#featured').innerHTML=stories.map(([id,topic,title,summary],i)=>'<button class="feature" data-paper="'+id+'"><div class="print print'+i+'"><div></div></div><span class="caption"><span>'+topic+'</span><span>0'+(i+2)+'</span></span><h3>'+title+' <span>↗</span></h3><p>'+summary+'</p></button>').join('');
-
 $('#studyCount').textContent=papers.length;
 // Each section uses the same aggregate data in the atlas and in its study window.
 const chapters=[
@@ -182,7 +175,6 @@ function drawProjects(){let shown=projects.filter(p=>category==='All'||p[2]===ca
 tabs('#projectTabs',['All',...new Set(projects.map(p=>p[2]))],category,v=>{category=v;projectCap=6;drawProjects()});$('#moreProjects').onclick=()=>{projectCap=projectCap===6?projects.length:6;drawProjects();if(projectCap===6)$('#projects').scrollIntoView()};drawProjects();
 function positions(list){return list.map(([date,role,org,desc])=>'<div class="position"><small>'+date+'</small><h4>'+role+'</h4><div class="org">'+org+'</div><p>'+desc+'</p></div>').join('')}
 $('#degrees').innerHTML=positions([['2024 – 2025','M.Sc. in Statistics and Data Science','Jahangirnagar University, Bangladesh',''],['2019 – 2024','B.Sc. (Honours) in Statistics and Data Science','Jahangirnagar University, Bangladesh','']]);
-$('#skills').innerHTML=[['Bayesian analysis','Spatio-temporal models, multilevel models, disease mapping, MCMC, Gibbs sampling and Stan'],['Machine learning & deep learning','XGBoost, LightGBM, CatBoost, random forests, recurrent neural networks and ensemble forecasting'],['Explainable AI','SHAP, LIME, counterfactual explanations and experiments on human decision-making'],['Statistical modelling','Time series, survival analysis, survey weighting and structural equation models'],['Programming & visualization','Python, R, SQL, Stata, JavaScript, Git, Streamlit, Plotly, Power BI, QGIS and LaTeX'],['Data collection & quality','SurveyCTO, KoboToolbox, SPSS, SmartPLS, field monitoring and automated checks']].map(([a,b])=>'<div><b>'+a+'</b>'+b+'</div>').join('');
 $('#achievements').innerHTML=window.ACHIEVEMENTS.map(([title,list],i)=>'<details '+(i===0?'open':'')+'><summary>'+esc(title)+'</summary><ul>'+list.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>').join('');
 const dialog=$('#detail'),body=$('#detailBody');let before=null;
 const external=(url,name,ico='')=>'<a class="btn compact outline" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+(ico?icon(ico):'')+esc(name)+'</a>';

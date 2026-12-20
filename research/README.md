@@ -1,6 +1,6 @@
 # Amartay Kumar Dhar
 
-[Explore the portfolio](https://antukumar100.github.io/portfolio_1/research/) · [Bangladesh MICS 2025](https://antukumar100.github.io/portfolio_1/research/#mics) · [Research library](https://antukumar100.github.io/portfolio_1/research/#library) · [Work experience](https://antukumar100.github.io/portfolio_1/research/#experience) · [Projects](https://antukumar100.github.io/portfolio_1/research/#projects)
+[Explore the portfolio](https://antukumar100.github.io/portfolio_1/research/) · [Technical skills](https://antukumar100.github.io/portfolio_1/research/#skills) · [Bangladesh MICS 2025](https://antukumar100.github.io/portfolio_1/research/#mics) · [Research library](https://antukumar100.github.io/portfolio_1/research/#library) · [Work experience](https://antukumar100.github.io/portfolio_1/research/#experience) · [Projects](https://antukumar100.github.io/portfolio_1/research/#projects)
 
 A static portfolio of applied statistics, public health research and data science. It runs in the browser with HTML, CSS, JavaScript, Canvas and SVG. All fonts and interactive figures are included.
 
@@ -8,7 +8,13 @@ A static portfolio of applied statistics, public health research and data scienc
 
 Open `index.html` or run `python3 -m http.server 8000` from this folder and visit `http://localhost:8000/`. No build step or credentials are required.
 
+## Exploring the prints
+
+Move the pointer across the infectious disease print, drag horizontally on a touch screen or use the arrow keys while the print has focus. Home returns the lens to the virus. A click or Enter opens the forecasting study. The other prints have a pause button and three selectable scenes. Motion stops offscreen and behind an open study. Reduced motion starts all four prints paused.
+
 ## Keeping the site up to date
+
+- Edit the scene captions and skill examples in `selected.js`. Skill figures use the same district estimates and study results as the library. Keep the two river images aligned at 1480 × 898 when updating the lens artwork.
 
 - Edit `assets/research.js` to add a study. Preserve each study’s unique ID so that shared links continue to work. Supported statuses are Published, Under review, Ongoing and Conference. Under review includes submitted manuscripts. Add a DOI, author list, venue and year when a manuscript is published.
 - Choose a visual in the same file. The standard figures use bars, intervals or three interactive steps. The air quality, screening, explanation and forecasting studies have dedicated interactions in `app.js`.

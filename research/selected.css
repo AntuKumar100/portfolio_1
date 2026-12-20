@@ -1,0 +1,125 @@
+/* Moving details sit over the original prints. Captions share a grid cell
+   so the height of a story never changes as its animation advances. */
+.lensFigure{min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.lensFigure .diseasePrint{height:auto;flex:1 0 auto;min-height:0;touch-action:pan-y pinch-zoom;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.lensFigure img{pointer-events:none}
+#research canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+#research .artControls{gap:clamp(10px,1.15vw,17px);margin-top:9px}
+.lensControls[hidden]{display:flex!important;visibility:hidden}
+.lensControls{color:var(--soft);font-size:13px;font-weight:550}
+.touchTip{display:none}
+.keysTip{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.lensReset{margin-left:auto;color:var(--cyan);font-weight:650;padding:8px 0;white-space:nowrap}
+.lensReset:hover{text-decoration:underline;text-underline-offset:4px}
+@media(pointer:coarse){.touchTip{display:inline}.mouseTip{display:none}}
+.feature h3 button{text-align:left;letter-spacing:inherit}
+.feature h3 button:focus-visible{color:var(--cyan)}
+.feature .print{flex-shrink:0;display:block}
+.feature .artSteps{gap:8px}
+.feature .artSteps button{font-size:clamp(11px,.98vw,13px);letter-spacing:0}
+.feature .caption{margin:18px 0 10px}
+.researchNote{display:grid}
+.researchNote span{grid-area:1/1}
+.researchNote span[aria-hidden=true]{visibility:hidden}
+.researchNote span[aria-hidden=false]{animation:inkNote .45s ease-out}
+#research{padding-bottom:clamp(44px,4.5vw,70px)}
+#skills{padding-top:0}
+#skills .sectionHead{border-top:1px solid var(--border);padding-top:clamp(43px,4.2vw,66px);align-items:baseline}
+#skills .sectionHead p{font:italic 450 clamp(1.22rem,1.6vw,1.53rem)/1.2 var(--serif)}
+.skillIndex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);grid-template-rows:repeat(6,auto);column-gap:clamp(32px,5vw,78px)}
+.skillChoice{grid-column:1;position:relative;display:flex;align-items:center;gap:clamp(13px,1.65vw,25px);width:100%;padding:15px 0 16px;text-align:left;scroll-margin-top:12px;border-top:1px solid var(--line);font:480 clamp(1.35rem,1.82vw,1.74rem)/1.13 var(--serif);letter-spacing:-.028em}
+.skillChoice:nth-last-child(2){border-bottom:1px solid var(--line)}
+.skillChoice svg{width:clamp(30px,2.9vw,43px);flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;color:var(--blue)}
+.skillChoice small{display:block;color:var(--soft);font:520 clamp(12px,1vw,14px)/1.46 var(--sans);letter-spacing:0;margin-top:5px}
+.skillChoice i{margin-left:auto;width:14px;height:14px;position:relative;flex:0 0 14px}
+.skillChoice i:before,.skillChoice i:after{content:"";position:absolute;display:block;top:6px;left:0;width:100%;height:1.5px;background:currentColor;transition:transform .25s}
+.skillChoice i:after{transform:rotate(90deg)}
+.skillChoice[aria-expanded=true] i:before{transform:translateY(3px) rotate(-43deg) scaleX(.72)}
+.skillChoice[aria-expanded=true] i:after{transform:translateY(-3px) rotate(43deg) scaleX(.72)}
+.skillChoice[aria-expanded=true],.skillChoice[aria-expanded=true] svg,.skillChoice:hover,.skillChoice:hover svg{color:var(--cyan)}
+.skillChoice[aria-expanded=true]{border-color:var(--cyan)}
+.skillChoice[aria-expanded=true] svg path,.sampleFigure .diagram path{animation:penStroke .86s ease-out}
+@keyframes penStroke{0%{stroke-dasharray:0 1200}100%{stroke-dasharray:1200 0}}
+.skillExample{grid-column:2;grid-row:1/7;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(22px,2.75vw,43px);background:color-mix(in srgb,var(--alt) 80%,transparent);animation:inkNote .34s ease-out}
+.sampleFigure{width:100%;margin:0 auto clamp(20px,2vw,33px);max-width:470px;color:var(--ink)}
+.sampleFigure svg{width:100%;height:auto;overflow:visible}
+.sampleFigure path[fill]{transition:fill-opacity .3s}
+.sampleFigure text{font:550 13px var(--sans);fill:currentColor}
+.sampleFigure .emphasis{font-weight:750;fill:var(--cyan)}
+.sampleFigure .value{font:520 30px var(--serif);fill:var(--ink)}
+.sampleFigure .leader{stroke:var(--soft);stroke-dasharray:3 3}
+.sampleFigure .track{stroke:var(--line);stroke-width:8}
+.sampleFigure .bar{stroke:var(--blue);stroke-width:8;transform-origin:150px center;animation:skillBar .64s ease-out}
+.sampleFigure .bar1{stroke:var(--cyan)}
+.sampleFigure .interval{stroke:var(--blue);stroke-width:2}
+.sampleFigure .diagram{stroke:var(--blue);stroke-linecap:round;stroke-linejoin:round;stroke-width:2.1;fill:none}
+@keyframes skillBar{from{transform:scaleX(0)}}
+.skillExample h3{font:500 var(--entry-type)/1.1 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+.skillExample p{margin-top:10px;font-size:clamp(.9rem,1.1vw,1.03rem);line-height:1.6}
+.skillExample .moreSkills{margin-top:15px;padding-top:13px;border-top:1px solid var(--line);font-size:clamp(12px,.99vw,14px);font-weight:650;color:var(--blue)}
+.skillLinks{display:flex;flex-wrap:wrap;gap:7px 22px;margin-top:13px}
+.skillLinks .under{font-size:13px}
+.skillLinks .under span{font-size:16px}
+#about .career{display:block}
+#degrees{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+@media(min-width:876px) and (max-width:1180px){
+  .mast .wrap.nav{width:94%;gap:12px}
+  .mast nav{gap:clamp(10px,1.25vw,15px)}
+  .mast nav a{font-size:13px}
+  .feature .artSteps{gap:6px}
+  .feature .playScene{width:31px;height:31px}
+  .feature .artSteps button{font-size:11px}
+  .lensFigure{max-height:425px}
+}
+@media(max-width:875px){
+  .lensFigure .diseasePrint{aspect-ratio:1.7;flex:none}
+  .feature .artControls{grid-row:4;grid-column:1}
+  .feature .caption,.feature h3,.feature .researchNote{grid-column:2}
+  .feature .caption{margin:0 0 9px}
+  .feature .print{aspect-ratio:1.4}
+  .feature .artSteps button{font-size:11px}
+  .feature .playScene{width:30px;height:30px}
+  .feature .researchNote{grid-row:3/5}
+  .featureGrid{row-gap:36px}
+}
+@media(min-width:601px) and (max-width:875px){
+  .feature{grid-template-columns:44% 1fr;grid-template-rows:1fr auto auto auto;align-items:start;gap:0 4%}
+  .feature .caption{align-self:end}
+}
+@media(max-width:760px){
+  .skillIndex{display:block}
+  .skillChoice[aria-expanded=true] i:before{transform:none}
+  .skillChoice[aria-expanded=true] i:after{transform:scale(0)}
+  .skillExample{padding:24px clamp(14px,4.5vw,32px);margin-bottom:20px}
+  .skillChoice{gap:14px}
+  .skillChoice small{font-size:12px}
+  .skillChoice svg{width:29px}
+  .sampleFigure{max-width:425px}
+  .sampleFigure text{font-size:14px}
+  .sampleFigure .value{font-size:30px}
+  .skillLinks{gap:7px 16px}
+  .skillLinks .under{font-size:12px}
+  #degrees{display:block}
+}
+@media(max-width:600px){
+  .feature{display:flex;gap:0}
+  .feature .artSteps button{font-size:13px}
+  .feature .playScene{width:36px;height:36px}
+  .feature .caption{align-self:stretch;margin:13px 0 9px}
+  .lensControls{font-size:12px}
+  .lensFigure .diseasePrint{aspect-ratio:1.65}
+  #skills .sectionHead{display:block}
+  #skills .sectionHead p{margin-top:9px}
+  .feature .researchNote{margin-top:9px}
+}
+@media(max-width:380px){
+  .lensControls{font-size:11px}
+  .skillChoice{gap:10px;font-size:1.22rem}
+  .skillChoice small{font-size:11px}
+  .skillChoice svg{width:25px}
+  .skillExample{padding-inline:12px}
+  .feature .artSteps button{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #research *,#skills *{animation:none!important;transition:none!important}
+}

@@ -14,15 +14,16 @@
 <link rel="preload" href="assets/garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/desk.webp?v=4" as="image">
-<link rel="stylesheet" href="style.css?v=20261220.1">
-<script defer src="assets/research.js?v=20261218.4"></script><script defer src="assets/districts.js?v=20261218.4"></script><script defer src="assets/clusters.js?v=20261218.4"></script><script defer src="assets/projects.js?v=20261218.6"></script><script defer src="art.js?v=20261220.1"></script><script defer src="app.js?v=20261220.1"></script>
+<link rel="stylesheet" href="style.css?v=20261220.2">
+<script defer src="assets/research.js?v=20261218.4"></script><script defer src="assets/districts.js?v=20261218.4"></script><script defer src="assets/clusters.js?v=20261218.4"></script><script defer src="assets/projects.js?v=20261218.6"></script><script defer src="art.js?v=20261220.1"></script><script defer src="selected.js?v=20261220.2"></script><script defer src="app.js?v=20261220.2"></script>
 <link rel="stylesheet" href="experience.css?v=20261220.1">
 <script defer src="experience.js?v=20261218.6"></script>
+<link rel="stylesheet" href="selected.css?v=20261220.2">
 </head><body>
 <a class="skip" href="#research">Skip to research</a>
 <header class="mast"><div class="wrap nav">
 <a class="brand" href="#home" aria-label="Amartay Kumar Dhar, home"><img width="48" height="41" src="assets/mark.svg?v=20261218.4" alt=""><span>A. K. Dhar</span></a>
-<nav id="menu" aria-label="Main"><a href="#research">Research</a><a href="#mics">MICS studies</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav id="menu" aria-label="Main"><a href="#research">Research</a><a href="#skills">Skills</a><a href="#mics">MICS studies</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <div class="topActions"><button id="theme" class="icon" aria-label="Switch to dark theme"><span data-icon="moon"></span></button><a class="btn compact cv" href="assets/Amartay-Dhar-CV.pdf" target="_blank" rel="noopener">View CV <span aria-hidden="true">↗</span></a><button class="icon mobile" aria-label="Open navigation" aria-controls="menu" aria-expanded="false" id="hamb"><span data-icon="menu"></span></button></div>
 </div></header>
 <main>
@@ -49,9 +50,17 @@
 <section class="wrap part" id="research">
 <div class="sectionHead"><h2>Selected <em>research</em></h2><a class="under" href="#library">All <span id="studyCount">35</span> studies <span aria-hidden="true">↘</span></a></div>
 <article id="infectious-disease" class="outbreaks" aria-labelledby="infectious-title">
-  <button class="diseasePrint" type="button" data-paper="covid-19" aria-label="Explore the Bangladesh COVID-19 forecast">
+  <div class="lensFigure">
+  <button class="diseasePrint" aria-describedby="lensTip" type="button" data-paper="covid-19" aria-label="Explore the Bangladesh COVID-19 forecast">
     <img src="assets/disease.webp" width="1480" height="898" decoding="async" alt="A woodcut of a magnifying glass over the river in Dhaka, with a virus in the lens and a passing ferry.">
+    <canvas aria-hidden="true"></canvas>
   </button>
+  <div class="artControls lensControls" hidden>
+    <button class="playScene" type="button" aria-label="Pause river animation"><span></span></button>
+    <span id="lensTip"><span class="mouseTip">Move the lens over the river</span><span class="touchTip">Drag the lens · Tap for study</span><span class="keysTip">Use the arrow keys to move and Home to reset. Enter opens the study.</span></span>
+    <button class="lensReset" type="button">Reset lens</button>
+  </div>
+  </div>
   <div class="outbreakText">
     <div class="caption"><span>Forecasting &amp; mapping</span><span>01</span></div>
     <h3 id="infectious-title">Infectious <em>disease</em></h3>
@@ -60,6 +69,11 @@
   </div>
 </article>
 <div id="featured" class="featureGrid"></div>
+</section>
+<section id="skills" class="wrap part" aria-labelledby="skillsTitle">
+  <div class="sectionHead"><h2 id="skillsTitle">Technical <em>skills</em></h2>
+  <p>Choose a skill to see it in my work.</p></div>
+  <div class="skillIndex"></div>
 </section>
 <section class="micsBand" id="mics" aria-label="Bangladesh MICS studies">
 <div class="wrap">
@@ -307,7 +321,7 @@
 <p>That question connects my research to my work at Development Research Initiative in Dhaka. I see how the wording of a question, the way a household is selected and the checks built into an interview shape the data I eventually analyse.</p>
 <p>I’m looking for PhD and applied research opportunities in infectious disease modelling, biostatistics, environmental health and explainable AI.</p>
 <div class="actions"><a href="assets/Amartay-Dhar-CV.pdf" class="btn bright" download>Academic CV <span data-icon="download"></span></a><a href="assets/Amartay-Dhar-Resume.pdf" class="under" download>Résumé <span data-icon="download"></span></a></div></div></div>
-<div class="career"><div><h3>Education</h3><div id="degrees"></div></div><div><h3>Technical skills</h3><div id="skills"></div></div></div>
+<div class="career"><h3>Education</h3><div id="degrees"></div></div>
 <div id="service"><h2>Recognition <em>&amp; service</em></h2><div id="achievements"></div></div></section>
 <section id="contact"><div class="wrap"><div class="overline"><i></i> Contact</div><h2>Let’s <em>talk.</em></h2><p>For doctoral opportunities, collaborations or a conversation about the research.</p><div class="actions"><a id="email" href="mailto:antukumardhar100@gmail.com">antukumardhar100@gmail.com</a><button class="icon" id="copyMail" aria-label="Copy email address"><span data-icon="copy"></span></button></div>
 <div class="contactLinks"><a href="https://github.com/AntuKumar100">GitHub ↗</a><a href="https://www.linkedin.com/in/antukumar/">LinkedIn ↗</a><a href="https://orcid.org/0009-0000-5980-7149">ORCID ↗</a><a href="https://www.researchgate.net/profile/Amartay-Kumar-Dhar/research">ResearchGate ↗</a></div>
