@@ -1,6 +1,6 @@
 # Amartay Kumar Dhar
 
-[Explore the portfolio](https://antukumar100.github.io/portfolio_1/research/) · [Technical skills](https://antukumar100.github.io/portfolio_1/research/#skills) · [Bangladesh MICS 2025](https://antukumar100.github.io/portfolio_1/research/#mics) · [Research library](https://antukumar100.github.io/portfolio_1/research/#library) · [Work experience](https://antukumar100.github.io/portfolio_1/research/#experience) · [Projects](https://antukumar100.github.io/portfolio_1/research/#projects) · [Recognition and service](https://antukumar100.github.io/portfolio_1/research/#service)
+[Explore the portfolio](https://antukumar100.github.io/portfolio_1/research/) · [Technical skills](https://antukumar100.github.io/portfolio_1/research/#skills) · [Bangladesh MICS 2025](https://antukumar100.github.io/portfolio_1/research/#mics) · [Research library](https://antukumar100.github.io/portfolio_1/research/#library) · [Work experience](https://antukumar100.github.io/portfolio_1/research/#experience) · [Projects](https://antukumar100.github.io/portfolio_1/research/#projects) · [Recognition and service](https://antukumar100.github.io/portfolio_1/research/#service) · [Contact](https://antukumar100.github.io/portfolio_1/research/#contact)
 
 A static portfolio of applied statistics, public health research and data science. It runs in the browser with HTML, CSS, JavaScript, Canvas and SVG. All fonts and interactive figures are included.
 
@@ -36,6 +36,10 @@ The project ID in `assets/projects.js` connects each record to its artwork, scen
 ## About and recognition
 
 The biography, degrees and recognition entries are in `index.html`. The campus portrait is a woodcut adapted from the author’s photograph. The two four-panel prints in `assets/recognition.webp` and `assets/service.webp` illustrate the awards, workshops and service roles. Their light ink accents are drawn in `about.js`. The portrait stays still. The gallery controls and motion preferences are independent of the banner.
+
+## Contact
+
+The paper boat on the Dhaka postage stamp echoes the river in the opening illustration. The short scene in `contact.js` runs only when the print enters view. The birds, reflections and postmark respect reduced motion. If clipboard access is unavailable, the email address is selected for manual copying. The email link and profile links work without JavaScript.
 
 ## Figure sources
 

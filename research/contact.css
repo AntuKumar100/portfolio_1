@@ -1,0 +1,76 @@
+/* A closing letter from Dhaka. Keep the print on the same ink as the footer. */
+#contact,.colophon{background:var(--inkBand);color:#fcf0d3;--cyan:#ffb187}
+#contact{padding:clamp(64px,6.3vw,98px) 0 clamp(60px,5.9vw,90px)}
+.correspondence{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);align-items:center;gap:5%}
+#contact .overline{font-size:11.5px;letter-spacing:.13em;color:#f0dfc2}
+#contact .overline i{background:#f38b5a}
+#contact h2{margin-top:20px}
+#contact p{font-size:clamp(1rem,1.12vw,1.12rem);max-width:50ch;margin:16px 0 21px;color:#e7e6da;line-height:1.65}
+.emailLine{display:flex;position:relative;align-items:center;gap:13px;width:fit-content;max-width:100%}
+#email{color:#ffb88d;font:450 clamp(1.46rem,2.12vw,2.02rem)/1.28 var(--serif);letter-spacing:-.017em;overflow-wrap:anywhere;border-bottom:1px solid #ffa87895;transition:color .22s,border-color .22s}
+#email:hover{color:#ffe5b9;border-color:currentColor}
+#copyMail{border:1px solid #f9e9cc66;color:#f8ebd4;width:38px;height:38px}
+#copyMail svg{height:17px;width:17px}
+#copyMail .copiedTick,#copyMail.copied [data-icon]{display:none}
+#copyMail.copied .copiedTick{display:block;stroke-width:2.2}
+#copyMail.copied,#copyMail:hover{color:#ffbf97;background:#fff0d70c;border-color:currentColor}
+#copyStatus{position:absolute;left:0;top:calc(100% + 3px);font:12px/1.4 var(--sans);color:#ffcfaf;pointer-events:none}
+#contact .contactLinks{margin-top:30px;gap:6px clamp(20px,2vw,36px);font-size:14px;font-weight:550;color:#f5ecd7;flex-wrap:wrap}
+.contactLinks a,.colophon a{display:inline-flex;align-items:center;gap:7px;min-height:36px}
+.contactLinks a span,.colophon a span{font:normal 17px/1 Arial,sans-serif;color:#f5b78d;transition:transform .28s}
+.contactLinks a:hover span{transform:translate(2px,-2px)}
+.colophon{display:block;padding:0}
+.colophon .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 21px;border-top:1px solid #f9e6c747;font-size:13px;color:#d6dcd3}
+.colophon a{color:#f3ead7}
+.colophon a:hover{color:var(--cyan)}
+.colophon a:hover span{transform:translateY(-3px)}
+.colophon a:focus-visible{outline-color:#f9c59d}
+
+.riverLetter{position:relative;justify-self:center;width:min(96%,470px);margin:0;user-select:none;isolation:isolate}
+.postage{--tooth:clamp(4px,.37vw,6px);width:71%;margin:0 3% 0 auto;padding:clamp(10px,1vw,15px);background:#f8e8c5;transform:rotate(5deg);
+  mask:radial-gradient(circle at 50% 0,transparent calc(var(--tooth) * .61),#000 calc(var(--tooth) * .61 + .65px)) 0 0/calc(2 * var(--tooth)) 100% round no-repeat,
+       radial-gradient(circle at 50% 100%,transparent calc(var(--tooth) * .61),#000 calc(var(--tooth) * .61 + .65px)) 0 0/calc(2 * var(--tooth)) 100% round no-repeat,
+       radial-gradient(circle at 0 50%,transparent calc(var(--tooth) * .61),#000 calc(var(--tooth) * .61 + .65px)) 0 0/100% calc(2 * var(--tooth)) no-repeat round,
+       radial-gradient(circle at 100% 50%,transparent calc(var(--tooth) * .61),#000 calc(var(--tooth) * .61 + .65px)) 0 0/100% calc(2 * var(--tooth)) no-repeat round;
+  mask-composite:intersect}
+.letterScene{position:relative;overflow:hidden;outline:1px solid #172e4966}
+.letterScene img{width:100%;height:auto;display:block}
+.riverLight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.riverLight>g:first-child path{opacity:0}
+.postmark{position:absolute;width:41%;left:-4%;top:48%;color:#f6d3a3;transform:rotate(-9deg);font-family:var(--mono);font-weight:500;overflow:visible;pointer-events:none}
+.postmark>g:last-child{opacity:.85}
+@media(max-width:1050px){
+  .correspondence{gap:3.5%;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr)}
+  #contact .contactLinks{gap:4px 19px;font-size:13px}
+  #contact p{font-size:15px}
+}
+@media(max-width:830px){
+  #contact .contactLinks{gap:5px 14px;font-size:12.5px}
+  .contactLinks a{gap:4px}
+  #email{font-size:1.38rem}
+}
+@media(max-width:720px){
+  #contact{padding:49px 0 48px}
+  .correspondence{grid-template-columns:1fr;gap:34px}
+  #contact h2{margin-top:15px}
+  #contact p{margin:13px 0 19px;max-width:52ch}
+  .emailLine{gap:11px}
+  #email{font-size:clamp(1.24rem,5.55vw,1.65rem)}
+  #contact .contactLinks{gap:0 clamp(14px,4.4vw,27px);font-size:clamp(12.5px,3.4vw,14px);margin-top:23px}
+  .contactLinks a{min-height:40px;gap:4px}
+  .contactLinks a span{font-size:15px}
+  .riverLetter{width:min(82%,310px)}
+  .postage{--tooth:3.7px;padding:9px}
+  .colophon .wrap{font-size:12px;padding:12px 0 15px}
+}
+@media(max-width:465px){
+  #contact .contactLinks{display:grid;grid-template-columns:repeat(2,max-content);column-gap:32px;font-size:14px}
+  .contactLinks a{min-height:40px;gap:7px}
+  .correspondence{gap:28px}
+  .colophon .wrap{font-size:clamp(11px,2.94vw,12px)}
+}
+@media(max-width:350px){
+  #email{font-size:1.13rem}
+  .emailLine{gap:7px}
+  .colophon .wrap{gap:6px}
+}
