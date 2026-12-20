@@ -17,11 +17,15 @@ Open `index.html` or run `python3 -m http.server 8000` from this folder and visi
 - Replace the two public PDFs in `assets/` to update the CV and résumé. Keep correspondence, manuscript files, individual records and private contact details outside this folder.
 - The boat, birds, ripples, lamp dust and laptop trace are drawn in `art.js`. Each animated layer follows the dimensions of its illustration. The pause button controls both scenes, and visitors who prefer reduced motion start with a still frame. Theme tokens, responsive layout and reduced-motion styles are in `style.css`.
 
+## Selected research
+
+The infectious disease feature and its library filter share the four entries in `outbreakStudies` in `app.js`. Each link opens the original interactive study with its current publication status. The magnifying glass illustration opens the Bangladesh COVID-19 study. Titles use EB Garamond. Newsreader is retained for lettering inside the animated figures.
+
 ## Figure sources
 
 The district explorer uses the study’s aggregate fitted estimates and 95% credible intervals for 2023–2025. The simplified district boundaries are from the Bangladesh Bureau of Statistics and OCHA, 2020. The explanation and field-check examples use fictional profiles. Published studies link to their sources. Findings for manuscripts under review are provisional.
 
-Newsreader, Manrope and IBM Plex Mono are distributed with their font licenses in `assets/`.
+EB Garamond, Newsreader, Manrope and IBM Plex Mono are distributed with their font licenses in `assets/`.
 
 
 ## Bangladesh MICS 2025

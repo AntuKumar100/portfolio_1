@@ -18,6 +18,9 @@
   let seed = 5125, paused = reduced.matches, outside = false, visible = true;
   let time = 0, frame = 0, last = null, rings = [], lastRipple = -2;
   let travel = 0, cameraTime = null, composition, crossing = 0;
+  const enterMs=2240,returnMs=2080;
+  const glassHeight=.71,sunOffset=glassHeight*290-158;
+  let velocity=0;
   const rand = () => (seed = seed*16807 % 2147483647) / 2147483647;
   const clamp = a => Math.max(0,Math.min(1,a));
   const flecks = Array.from({length:115},()=>[rand(),rand(),rand()*turn,rand(),rand()]);
@@ -56,14 +59,17 @@
   }
   const smooth=x=>{const p=clamp(x);return p*p*(3-2*p)};
   const inTransit=()=>travel!==Number(outside);
+  const cameraPosition=()=>.5-.5*cos(PI*travel);
   // One reversible timeline keeps the frame, distant landscape and canvas
   // aligned even when someone changes direction before the move is over.
   function project() {
     const {dw,rh,nearSun,farSun}=composition;
-    const p=smooth(travel);
+    const p=cameraPosition();
     const mobile=dw>1;
-    const zoom=1+(mobile?2.48:4.32)*p*p;
-    const dx=.976*(1-zoom),dy=.24*(1-zoom);
+    // A slow move towards the glass becomes a faster sweep of the near
+    // frame. The far bank continues to drift as the frame passes the viewer.
+    const zoom=1+(mobile?2.48:4.32)*p*(.20+.80*p);
+    const dx=(mobile ? .971 : .971+.005*p)*(1-zoom),dy=(.215+.025*p)*(1-zoom);
     room.style.transform='translate3d('+dx*100+'%,'+dy*100+'%,0) scale('+zoom+')';
     if(!mobile)roomShade.style.setProperty('--shade',smooth((p-.09)/.23));
     roomShade.style.opacity=mobile?1:1-smooth((p-.71)/.27);
@@ -75,17 +81,19 @@
     }
     aperture.style.clipPath='polygon('+[corner(1493,58),corner(1841,58),
       corner(1841,544),corner(1657,544),corner(1493,462)].join(',')+')';
-    aperture.style.opacity=smooth(p/.1);
+    aperture.style.opacity=smooth(p/.083);
     // The far bank moves less than the frame. Fill the opening vertically
     // before the sill leaves the picture, then ease the sun into its final spot.
-    const approach=1-smooth(p/.44);
-    const scale=1-(1-.65/rh)*approach;
+    const approach=1-smooth(p/(mobile ? .52 : .396));
+    const height=glassHeight+(rh-1)*p+(1-glassHeight)*(1-approach);
+    const scale=height/rh;
     const x=nearSun+(farSun-nearSun)*p-scale*farSun;
-    const y=(rh-1)*scale*approach;
+    // Match the two painted suns before revealing the extra sky.
+    const y=(rh-1)*(scale-p)-sunOffset/845*approach;
     vista.style.transform='translate3d('+x*100+'%,'+y*100+'%,0) scale('+scale+')';
   }
   function arrive() {
-    travel=Number(outside);cameraTime=null;
+    travel=Number(outside);cameraTime=null;velocity=0;
     home.classList.toggle('travelling',false);
     room.style.transform=vista.style.transform=aperture.style.clipPath='';
     roomShade.style.opacity=aperture.style.opacity='';
@@ -95,7 +103,10 @@
   function advance(now) {
     if(cameraTime!==null){
       const dt=Math.min(65,now-cameraTime);
-      travel=clamp(travel+dt/(outside?1480:-1360))
+      const target=outside?1/enterMs:-1/returnMs;
+      // A second click brakes the camera before it changes direction.
+      velocity+=(target-velocity)*(1-Math.exp(-dt/58));
+      travel=clamp(travel+dt*velocity)
     }
     cameraTime=now;
     if(inTransit())project();else arrive()
@@ -252,11 +263,11 @@
     // the wide shot. Keep the same crossing even if its 31s loop wraps.
     let x=1302+136*cos(time*.137+1.12)+3*sin(time*1.63),y=629+8*sin(time*.21),size=1.03;
     if(inTransit()){
-      const {dw,rw,rh}=composition,ratio=dw*rh/(rw*.65);
+      const {dw,rw,rh}=composition,ratio=dw*rh/(rw*glassHeight);
       const phase=time/31+.413-crossing;
-      const near=1-smooth(travel);
+      const near=1-cameraPosition();
       x+=(1363+(1950-564*phase+1.6*sin(time*1.63)-1722)*ratio-x)*near;
-      y+=((391-8*phase)/.65-y)*near;
+      y+=((391-8*phase+sunOffset)/glassHeight-y)*near;
       size+=(.525*ratio-size)*near;
     }
     boat(g,x,y,size);
@@ -284,7 +295,7 @@
   }
   function tick(now) {
     if(inTransit())advance(now);
-    if(last===null||now-last>=1000/32){
+    if(last===null||now-last>=(inTransit()?1000/65:1000/32)){
       if(last!==null)time+=Math.min(.075,(now-last)/1000);
       last=now;
       if(inTransit()){paint(desk);paint(delta)}
@@ -297,7 +308,10 @@
     if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
   }
   function switchView() {
-    if(!inTransit())crossing=Math.floor((time+(outside?1.36:0))/31+.413);
+    if(!inTransit()){
+      crossing=Math.floor((time+(outside?returnMs/1000:0))/31+.413);
+      velocity=outside?-1/returnMs:1/enterMs;
+    }
     outside=!outside;rings=[];
     home.classList.toggle('outdoors',outside);
     desk.image.setAttribute('aria-hidden',String(outside));

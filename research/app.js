@@ -53,12 +53,24 @@ function markDistrict(district){
  edge.setAttribute('d',district.getAttribute('d'));
  svg.append(district,edge);
 }
+// The opening woodcut and the topic filter share one list of studies.
+const outbreakStudies=new Map([
+ ['covid-19','COVID-19 in Bangladesh'],
+ ['mpox-global','Mpox across six continents'],
+ ['mpox-north-america','Mpox in North America'],
+ ['dengue','Dengue in Bangladesh']
+]);
+$('#diseaseStudies').innerHTML=[...outbreakStudies].map(([id,label])=>{
+ const p=papers.find(study=>study.id===id);
+ return '<button type="button" data-paper="'+p.id+'"><span>'+label+'</span><small>'+esc(p.status)+'</small><span aria-hidden="true">↗</span></button>';
+}).join('');
 const stories=[
- ['air','Air quality','Where does the monsoon clear the air?','Compare fitted PM₂.₅ levels across 64 districts in winter and the rainy season.'],
- ['postnatal-care','After childbirth','Who gets care after giving birth?','Follow a national survey from a mother’s place of delivery to her first postnatal check.'],
- ['explanations','Human–AI interaction','What makes a prediction useful?','Read two ways of explaining the same score, then see how the wording changed decisions.']
+ ['air','Air quality','Where does the monsoon clear the air?','Explore a Bayesian spatio-temporal model of air pollution across 64 districts, one season at a time.'],
+ ['postnatal-care','Maternal health','Who gets care after giving birth?','See how I used machine learning and SHAP to study gaps in postnatal care in Bangladesh.'],
+ ['explanations','Explainable AI','What makes a prediction useful?','Compare two explanations of the same prediction and see how 100 people responded across 2,000 decisions.']
 ];
-$('#featured').innerHTML=stories.map(([id,topic,title,summary],i)=>'<button class="feature" data-paper="'+id+'"><div class="print print'+i+'"><div></div></div><span class="caption"><span>'+topic+'</span><span>0'+(i+1)+'</span></span><h3>'+title+' <span>↗</span></h3><p>'+summary+'</p></button>').join('');
+$('#featured').innerHTML=stories.map(([id,topic,title,summary],i)=>'<button class="feature" data-paper="'+id+'"><div class="print print'+i+'"><div></div></div><span class="caption"><span>'+topic+'</span><span>0'+(i+2)+'</span></span><h3>'+title+' <span>↗</span></h3><p>'+summary+'</p></button>').join('');
+
 $('#studyCount').textContent=papers.length;
 // Each section uses the same aggregate data in the atlas and in its study window.
 const chapters=[
@@ -141,9 +153,24 @@ chapter(0);
 let status='All',category='All',cap=8,projectCap=6;const statuses=['All','Published','Under review','Ongoing','Conference'];
 const counts=statuses.map(s=>papers.filter(p=>s==='All'||p.status===s).length);
 function tabs(target,list,value,choose,nums){const el=$(target);el.innerHTML=list.map((v,i)=>'<button type="button" aria-pressed="'+(v===value)+'">'+v+(nums?'<sup>'+nums[i]+'</sup>':'')+'</button>').join('');all('button',el).forEach((b,i)=>b.onclick=()=>{all('button',el).forEach(c=>c.setAttribute('aria-pressed',c===b));choose(list[i])})}
-$('#topic').innerHTML+=[...new Set(papers.map(p=>p.topic))].sort().map(t=>'<option>'+t+'</option>').join('');
-function filterPapers(){let q=$('#search').value.trim().toLowerCase().replaceAll('₂','2').replaceAll('₅','5'),topic=$('#topic').value;
- const filtered=papers.filter(p=>(status==='All'||p.status===status)&&(!topic||p.topic===topic)&&[p.title,p.topic,p.short,p.method,p.venue,p.year,p.authors,p.summary,p.doi,p.collection].join(' ').toLowerCase().replaceAll('₂','2').replaceAll('₅','5').includes(q));
+$('#topic').innerHTML+=[...new Set([...papers.map(p=>p.topic),'Infectious disease'])].sort().map(t=>'<option>'+t+'</option>').join('');
+function studyTerms(p){
+ const terms=[p.title,p.topic,p.short,p.method,p.venue,p.year,p.authors,p.summary,p.doi,p.collection];
+ if(outbreakStudies.has(p.id))terms.push('infectious disease');
+ if(p.id==='covid-19')terms.push('deep learning RNN');
+ if(p.id==='air'||p.id==='dengue')terms.push('spatio-temporal analysis','spatiotemporal');
+ if(p.id==='explanations'||/SHAP|LIME|XAI|Explainable/i.test(p.method))terms.push('explainable AI XAI');
+ if(/Bayesian/.test(p.method)&&!p.method.includes('optimization'))terms.push('Bayesian analysis');
+ if(/forest|boost|SHAP|neural|ensemble|hybrid|explainable|XAI/i.test(p.method))terms.push('machine learning');
+ return terms.join(' ')
+}
+const normalizeStudy=s=>s.toLowerCase().replaceAll('₂','2').replaceAll('₅','5').replace(/[‐‑–-]/g,' ');
+function filterPapers(){
+ const query=normalizeStudy($('#search').value.trim()),topic=$('#topic').value;
+ const q=({ml:'machine learning',dl:'deep learning',xai:'explainable ai'})[query]||query;
+ const filtered=papers.filter(p=>(status==='All'||p.status===status)&&
+   (!topic||p.topic===topic||(topic==='Infectious disease'&&outbreakStudies.has(p.id)))&&
+   normalizeStudy(studyTerms(p)).includes(q));
  $('#total').textContent=filtered.length+' '+(filtered.length===1?'study':'studies');
  $('#paperList').innerHTML=filtered.slice(0,cap).map(p=>'<button data-paper="'+p.id+'" class="paper"><span class="pMeta">'+tag(p.status)+'</span><span class="pBody"><span class="pTitle">'+esc(p.title)+'</span><span class="pSub">'+esc([p.venue||p.topic,p.year||p.method].join(' · '))+'</span></span><span class="plus" aria-hidden="true">↗</span></button>').join('')||'<div class="empty">No matching studies. <button class="btn compact outline" id="clear">Clear filters</button></div>';
  $('#more').hidden=filtered.length<=8;$('#more').textContent=cap>=filtered.length?'Show fewer':'Show all '+filtered.length+' studies';if($('#clear'))$('#clear').onclick=()=>selectStatus('All')
@@ -155,7 +182,7 @@ function drawProjects(){let shown=projects.filter(p=>category==='All'||p[2]===ca
 tabs('#projectTabs',['All',...new Set(projects.map(p=>p[2]))],category,v=>{category=v;projectCap=6;drawProjects()});$('#moreProjects').onclick=()=>{projectCap=projectCap===6?projects.length:6;drawProjects();if(projectCap===6)$('#projects').scrollIntoView()};drawProjects();
 function positions(list){return list.map(([date,role,org,desc])=>'<div class="position"><small>'+date+'</small><h4>'+role+'</h4><div class="org">'+org+'</div><p>'+desc+'</p></div>').join('')}
 $('#degrees').innerHTML=positions([['2024 – 2025','M.Sc. in Statistics and Data Science','Jahangirnagar University, Bangladesh',''],['2019 – 2024','B.Sc. (Honours) in Statistics and Data Science','Jahangirnagar University, Bangladesh','']]);
-$('#skills').innerHTML=[['Statistical modeling','Bayesian inference, MCMC, Stan, multilevel models, survey weights, survival analysis, SEM and forecasting'],['Machine learning','XGBoost, LightGBM, CatBoost, random forests, neural networks, SHAP, LIME and counterfactual explanations'],['Programming & visualization','Python, R, SQL, Stata, JavaScript, Git, Streamlit, Plotly, Power BI, QGIS and LaTeX'],['Data collection & quality','SurveyCTO, KoboToolbox, SPSS, SmartPLS, field monitoring and automated checks']].map(([a,b])=>'<div><b>'+a+'</b>'+b+'</div>').join('');
+$('#skills').innerHTML=[['Bayesian analysis','Spatio-temporal models, multilevel models, disease mapping, MCMC, Gibbs sampling and Stan'],['Machine learning & deep learning','XGBoost, LightGBM, CatBoost, random forests, recurrent neural networks and ensemble forecasting'],['Explainable AI','SHAP, LIME, counterfactual explanations and experiments on human decision-making'],['Statistical modelling','Time series, survival analysis, survey weighting and structural equation models'],['Programming & visualization','Python, R, SQL, Stata, JavaScript, Git, Streamlit, Plotly, Power BI, QGIS and LaTeX'],['Data collection & quality','SurveyCTO, KoboToolbox, SPSS, SmartPLS, field monitoring and automated checks']].map(([a,b])=>'<div><b>'+a+'</b>'+b+'</div>').join('');
 $('#achievements').innerHTML=window.ACHIEVEMENTS.map(([title,list],i)=>'<details '+(i===0?'open':'')+'><summary>'+esc(title)+'</summary><ul>'+list.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>').join('');
 const dialog=$('#detail'),body=$('#detailBody');let before=null;
 const external=(url,name,ico='')=>'<a class="btn compact outline" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+(ico?icon(ico):'')+esc(name)+'</a>';

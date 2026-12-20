@@ -4,7 +4,7 @@
 .work .job{border-top:1px solid var(--line);scroll-margin-top:18px}
 .work .job:last-child{border-bottom:1px solid var(--line)}
 .job>summary{display:flex;align-items:center;gap:clamp(14px,3vw,54px);padding:22px 0;color:var(--ink);letter-spacing:0}
-.job h3{display:grid;grid-template-columns:clamp(84px,9vw,122px) minmax(0,1fr) auto;align-items:center;gap:clamp(18px,2vw,34px);width:100%;font:400 clamp(26px,2.14vw,37px)/1.1 var(--serif);letter-spacing:-.033em;text-wrap:pretty}
+.job h3{display:grid;grid-template-columns:clamp(84px,9vw,122px) minmax(0,1fr) auto;align-items:center;gap:clamp(18px,2vw,34px);width:100%;font:480 var(--entry-type)/1.1 var(--serif);letter-spacing:-.033em;text-wrap:pretty}
 .jobIdentity{display:block}
 .jobRole{display:block;transition:color .22s}
 .jobSpecialty{font-style:italic}.jobSpecialty:before{content:" · "}
@@ -18,13 +18,13 @@
 .jobThumb{position:relative;display:block;aspect-ratio:1.49;background-color:#ebd6aa;overflow:hidden}
 .jobThumb:before{content:"";position:absolute;inset:0;background-image:url(assets/experience.webp);background-size:305.5% 211%;background-position:calc(1.4% + var(--col)*48.6%) calc(2.8% + var(--row)*94.4%)}
 .job[open] .jobThumb{display:none}
-.job[open] h3{grid-template-columns:minmax(0,1fr) auto;font-size:clamp(35px,3.26vw,56px);letter-spacing:-.043em}
+.job[open] h3{grid-template-columns:minmax(0,1fr) auto;font-size:var(--story-type);letter-spacing:-.03em}
 .job[open]>summary{padding:31px 0 24px}
 .job[open] .jobOrg{font-size:clamp(16px,1.3vw,20px)}
 .jobSheet{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:6.2%;padding:0 0 clamp(42px,4.3vw,70px);animation:enter .36s ease-out both}
 .jobText p{font-size:clamp(15px,1.12vw,18px);line-height:1.67;margin-bottom:14px;max-width:65ch}
 .jobText .jobPlace{font-size:11px;line-height:1.55;text-transform:uppercase;letter-spacing:.062em;color:var(--cyan);margin:1px 0 21px}
-.jobText .jobIntro{font:italic 400 clamp(24px,2.04vw,34px)/1.22 var(--serif);color:var(--ink);letter-spacing:-.024em;margin-bottom:19px}
+.jobText .jobIntro{font:italic 400 clamp(1.4rem,1.78vw,1.75rem)/1.22 var(--serif);color:var(--ink);letter-spacing:-.024em;margin-bottom:19px}
 .jobLinks{display:flex;gap:6px 23px;flex-wrap:wrap;align-items:center;margin-top:17px}
 .jobLinks .under{font-size:13px;gap:6px}
 .jobLinks .under span{font-size:16px}
@@ -52,7 +52,7 @@
  .mast .wrap.nav{width:93%;gap:15px}
  .mast nav{gap:clamp(12px,1.43vw,17px)}
  .mast nav a{font-size:13px}
- .mast .brand{font-size:24px;gap:7px}
+ .mast .brand{font-size:1.38rem;gap:7px}
  .mast .brand img{width:36px}
  .mast .topActions{gap:6px}
  .mast .cv.btn{font-size:13px;padding:8px 13px}
@@ -78,11 +78,11 @@
 }
 @media(max-width:720px){
  .work .sectionHead{padding-top:46px;margin-bottom:23px}
- .work .sectionHead h2{font-size:clamp(37px,9.55vw,56px)}
+ .work .sectionHead h2{font-size:var(--section-type)}
  .job>summary{padding:20px 0;gap:10px}
  .job>summary:after{width:30px;height:30px}
  .job h3{grid-template-columns:clamp(58px,17vw,92px) minmax(0,1fr);gap:6px 12px;font-size:22px}
- .job[open] h3{font-size:31px;row-gap:10px}
+ .job[open] h3{font-size:1.7rem;row-gap:10px}
  .job[open]>summary{padding-top:23px}
  .jobOrg{font-size:12px;margin-top:5px}
  .jobSpecialty{display:block;font-size:.88em;margin-top:3px}
@@ -90,7 +90,7 @@
  .jobThumb{align-self:start;aspect-ratio:1.42;margin-top:3px}
  .jobDate{font-size:10.5px}
  .jobText .jobPlace{font-size:10px}
- .jobText .jobIntro{font-size:24px}
+ .jobText .jobIntro{font-size:1.38rem}
  .jobSheet{gap:23px;padding-bottom:27px}
  .artControls{gap:13px;margin-top:6px}
  .artSteps{gap:8px}
@@ -102,7 +102,7 @@
 }
 @media(max-width:385px){
  .job h3{grid-template-columns:53px minmax(0,1fr);column-gap:9px;font-size:21px}
- .job[open] h3{font-size:29px}
+ .job[open] h3{font-size:1.65rem}
  .job>summary{gap:6px}
  .artControls{gap:10px}
  .artSteps{gap:9px}
