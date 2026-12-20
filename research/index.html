@@ -15,10 +15,11 @@
 <link rel="preload" href="assets/garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/desk.webp?v=4" as="image">
 <link rel="stylesheet" href="style.css?v=20261220.2">
-<script defer src="assets/research.js?v=20261218.4"></script><script defer src="assets/districts.js?v=20261218.4"></script><script defer src="assets/clusters.js?v=20261218.4"></script><script defer src="assets/projects.js?v=20261218.6"></script><script defer src="art.js?v=20261220.1"></script><script defer src="selected.js?v=20261220.2"></script><script defer src="app.js?v=20261220.2"></script>
+<script defer src="assets/research.js?v=20261218.4"></script><script defer src="assets/districts.js?v=20261218.4"></script><script defer src="assets/clusters.js?v=20261218.4"></script><script defer src="assets/projects.js?v=20261218.6"></script><script defer src="art.js?v=20261220.1"></script><script defer src="selected.js?v=20261220.2"></script><script defer src="project-prints.js?v=20261220.3"></script><script defer src="app.js?v=20261220.3"></script>
 <link rel="stylesheet" href="experience.css?v=20261220.1">
 <script defer src="experience.js?v=20261218.6"></script>
 <link rel="stylesheet" href="selected.css?v=20261220.2">
+<link rel="stylesheet" href="projects.css?v=20261220.3">
 </head><body>
 <a class="skip" href="#research">Skip to research</a>
 <header class="mast"><div class="wrap nav">
@@ -314,7 +315,10 @@
 </div>
 </section>
 <section id="projects" class="part tint"><div class="wrap"><div class="sectionHead"><h2>Projects <em>&amp; tools</em></h2><a href="https://github.com/AntuKumar100?tab=repositories" class="under">GitHub <span aria-hidden="true">↗</span></a></div>
-<div id="projectTabs" class="tabs"></div><div id="projectList" class="projectGrid"></div><div class="listBottom"><button class="btn outline" id="moreProjects">Show all projects</button></div></div></section>
+<div class="projectBar">
+  <div id="projectTabs" class="tabs" role="group" aria-label="Filter projects"></div>
+  <button id="projectMotion" type="button" aria-controls="projectList"><span class="playScene" aria-hidden="true"><span></span></span><span class="motionLabel">Play illustrations</span></button>
+</div><div id="projectList" class="projectGrid"></div><div class="listBottom"><button class="btn outline" type="button" aria-expanded="false" aria-controls="projectList" id="moreProjects">Show all projects</button></div></div></section>
 <section id="about" class="wrap part"><div class="bio"><figure class="picture"><img loading="lazy" width="1190" height="1322" src="assets/amartay.jpg?v=6" alt="Woodcut portrait of Amartay Kumar Dhar against a campus arch"><figcaption>Amartay Kumar Dhar <span>Dhaka, Bangladesh</span></figcaption></figure><div>
 <div class="overline"><i></i> About me</div><h2>Hi, I’m <em>Amartay.</em></h2>
 <p>I studied statistics at Jahangirnagar University. A question I keep coming back to is what happens when a model leaves the place where it was trained. Will it still work in the next district?</p>

@@ -143,7 +143,7 @@ function studyFigure(el,p){
  }
 }
 chapter(0);
-let status='All',category='All',cap=8,projectCap=6;const statuses=['All','Published','Under review','Ongoing','Conference'];
+let status='All',cap=8;const statuses=['All','Published','Under review','Ongoing','Conference'];
 const counts=statuses.map(s=>papers.filter(p=>s==='All'||p.status===s).length);
 function tabs(target,list,value,choose,nums){const el=$(target);el.innerHTML=list.map((v,i)=>'<button type="button" aria-pressed="'+(v===value)+'">'+v+(nums?'<sup>'+nums[i]+'</sup>':'')+'</button>').join('');all('button',el).forEach((b,i)=>b.onclick=()=>{all('button',el).forEach(c=>c.setAttribute('aria-pressed',c===b));choose(list[i])})}
 $('#topic').innerHTML+=[...new Set([...papers.map(p=>p.topic),'Infectious disease'])].sort().map(t=>'<option>'+t+'</option>').join('');
@@ -170,9 +170,14 @@ function filterPapers(){
 }
 function selectStatus(v){status=v;cap=8;$('#topic').value='';$('#search').value='';all('#paperTabs button').forEach((b,i)=>b.setAttribute('aria-pressed',statuses[i]===v));filterPapers()}
 tabs('#paperTabs',statuses,status,selectStatus,counts);$('#search').oninput=$('#topic').onchange=()=>{cap=8;filterPapers()};$('#more').onclick=()=>{cap=cap===8?papers.length:8;filterPapers();if(cap===8)$('#library').scrollIntoView()};filterPapers();
-function drawProjects(){let shown=projects.filter(p=>category==='All'||p[2]===category);$('#projectList').innerHTML=shown.slice(0,projectCap).map((p,i)=>'<button class="project" data-project="'+p[0]+'"><span class="projectTop">'+icon(p[3])+'<span class="kicker">'+esc(p[2])+'</span></span><h3>'+esc(p[1])+'</h3><p>'+esc(p[5])+'</p><span class="stack">'+esc(p[4])+'</span><span class="projGo" aria-hidden="true">↗</span></button>').join('');
- $('#moreProjects').hidden=shown.length<=6;$('#moreProjects').textContent=projectCap===6?'Show all '+shown.length+' projects':'Show fewer'}
-tabs('#projectTabs',['All',...new Set(projects.map(p=>p[2]))],category,v=>{category=v;projectCap=6;drawProjects()});$('#moreProjects').onclick=()=>{projectCap=projectCap===6?projects.length:6;drawProjects();if(projectCap===6)$('#projects').scrollIntoView()};drawProjects();
+const projectCategories=['All',...new Set(projects.map(p=>p[2]))];
+tabs('#projectTabs',projectCategories,'All',window.ProjectPrints.filter,
+  projectCategories.map(cat=>projects.filter(p=>cat==='All'||p[2]===cat).length));
+all('#projectTabs button').forEach((button,i)=>{
+  const count=$('sup',button).textContent;
+  button.setAttribute('aria-label',projectCategories[i]+', '+count+' projects');
+});
+window.ProjectPrints.filter('All');
 function positions(list){return list.map(([date,role,org,desc])=>'<div class="position"><small>'+date+'</small><h4>'+role+'</h4><div class="org">'+org+'</div><p>'+desc+'</p></div>').join('')}
 $('#degrees').innerHTML=positions([['2024 – 2025','M.Sc. in Statistics and Data Science','Jahangirnagar University, Bangladesh',''],['2019 – 2024','B.Sc. (Honours) in Statistics and Data Science','Jahangirnagar University, Bangladesh','']]);
 $('#achievements').innerHTML=window.ACHIEVEMENTS.map(([title,list],i)=>'<details '+(i===0?'open':'')+'><summary>'+esc(title)+'</summary><ul>'+list.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>').join('');
@@ -226,6 +231,7 @@ function showProject(p){
  $('#detailLabel').textContent=p[2]+' / Project';
  const repos=p[7],url='https://github.com/AntuKumar100/';
  body.innerHTML='<h2 id="detailTitle">'+esc(p[1])+'</h2><div class="byline">'+esc(p[4])+'</div><h3 class="question">'+esc(p[5])+'</h3><p>'+esc(p[6])+'</p>'+(p[0]==='fieldwork'?'<div class="viz"><h4>Test a survey check</h4><div class="modes"></div><div class="plot" aria-live="polite"></div></div>':'')+'<div class="copyTools">'+(p[8]?external(p[8],'Open app','chart'):'')+(p[9]?'<button class="btn bright compact" data-paper="'+p[9]+'">Explore study</button>':'')+(repos.length===1?external(url+repos[0],'View code','github'):'')+copyButton('share','Copy link')+'</div>'+(repos.length>1?'<h3 class="question">Repositories</h3><div class="projActions">'+repos.map(r=>'<a target="_blank" rel="noopener" href="'+url+r+'">'+esc(r)+'</a>').join('')+'</div>':'');
+ window.ProjectPrints.detail(p[0]);
  if(p[0]==='fieldwork')switcher(['Original record','Corrected record'],i=>{$('.plot',body).innerHTML='<p class="example">Household members · 4<br>Interviews completed · '+(i?'3':'6')+'<br><b>'+(i?'Pass · Within the household count':'Flag · More interviews than members')+'</b></p><p class="note">Synthetic example. A flag prompts verification with the field team before any correction.</p>'})
 }
 function route(){

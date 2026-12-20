@@ -27,6 +27,12 @@ Move the pointer across the infectious disease print, drag horizontally on a tou
 
 The infectious disease feature and its library filter share the four entries in `outbreakStudies` in `app.js`. Each link opens the original interactive study with its current publication status. The magnifying glass illustration opens the Bangladesh COVID-19 study. Titles use EB Garamond. Newsreader is retained for lettering inside the animated figures.
 
+## Project illustrations
+
+Each project has an illustrated preview and three selectable scenes in its detail view. Use the animation control above the gallery to pause the prints. The detailed view also has its own playback control. Previews stop when offscreen or behind an open dialog. Reduced motion starts playback paused.
+
+The project ID in `assets/projects.js` connects each record to its artwork, scene text and drawing function in `project-prints.js`. The four six-panel WebP sheets are indexed left to right, top to bottom. The regression demonstration fits ordinary least squares and a median-slope line to moving illustrative points on a separate notebook print. All artwork is illustrative. The drawn district boundaries, charts and cells are not study measurements.
+
 ## Figure sources
 
 The district explorer uses the study’s aggregate fitted estimates and 95% credible intervals for 2023–2025. The simplified district boundaries are from the Bangladesh Bureau of Statistics and OCHA, 2020. The explanation and field-check examples use fictional profiles. Published studies link to their sources. Findings for manuscripts under review are provisional.
